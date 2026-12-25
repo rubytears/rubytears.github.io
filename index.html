@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="ko" class="scroll-locked">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef1e7">
+  <title>Our Wedding Story — Interactive Video Prototype</title>
+  <style>
+    :root {
+      --paper: #eef1e7;
+      --ink: #252820;
+      --muted: #686e60;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, Helvetica, sans-serif;
+      --progress: 0;
+      /* 경계선 없이 4방향으로 완전히 이어지는 600x600 심리스 회화풍 잔디 배경 */
+      --meadow-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cfilter id='soft' filterUnits='userSpaceOnUse' x='-180' y='-180' width='960' height='960'%3E%3CfeGaussianBlur stdDeviation='26'/%3E%3C/filter%3E%3Cg id='daisy'%3E%3Cellipse cx='0' cy='1.5' rx='9.5' ry='8.5' fill='%23b3c1a2' opacity='0.24'/%3E%3Cg fill='%23fbfaf5' opacity='0.8'%3E%3Cellipse cx='0' cy='-6.2' rx='2.1' ry='4.6'/%3E%3Cellipse cx='0' cy='6.2' rx='2.1' ry='4.6'/%3E%3Cellipse cx='-6.2' cy='0' rx='4.6' ry='2.1'/%3E%3Cellipse cx='6.2' cy='0' rx='4.6' ry='2.1'/%3E%3Cellipse cx='-4.4' cy='-4.4' rx='2.0' ry='4.4' transform='rotate(-45 -4.4 -4.4)'/%3E%3Cellipse cx='4.4' cy='4.4' rx='2.0' ry='4.4' transform='rotate(-45 4.4 4.4)'/%3E%3Cellipse cx='4.4' cy='-4.4' rx='2.0' ry='4.4' transform='rotate(45 4.4 -4.4)'/%3E%3Cellipse cx='-4.4' cy='4.4' rx='2.0' ry='4.4' transform='rotate(45 -4.4 4.4)'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='2.3' fill='%23d8c68c' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Crect width='600' height='600' fill='%23eef1e7'/%3E%3Cg filter='url(%23soft)'%3E%3Cellipse cx='140' cy='120' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='740' cy='120' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='140' cy='720' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='740' cy='720' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='455' cy='205' rx='165' ry='130' fill='%23e3ead6' opacity='0.58'/%3E%3Cellipse cx='-145' cy='205' rx='165' ry='130' fill='%23e3ead6' opacity='0.58'/%3E%3Cellipse cx='265' cy='435' rx='180' ry='135' fill='%23d9e2cc' opacity='0.48'/%3E%3Cellipse cx='265' cy='-165' rx='180' ry='135' fill='%23d9e2cc' opacity='0.48'/%3E%3Cellipse cx='520' cy='510' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='-80' cy='510' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='520' cy='-90' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='-80' cy='-90' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='85' cy='365' rx='140' ry='115' fill='%23dfe6d3' opacity='0.52'/%3E%3Cellipse cx='685' cy='365' rx='140' ry='115' fill='%23dfe6d3' opacity='0.52'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M58 84c2-11 6-19 10-25M66 86c3-10 8-17 13-22M74 85c1-8 4-15 7-20' stroke='%23c1ceb0' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M214 62c2-10 6-18 11-23M223 64c3-9 7-15 11-19M206 65c0-8 2-14 5-19' stroke='%23b6c4a4' stroke-width='2.1' opacity='0.35'/%3E%3Cpath d='M388 96c2-12 6-20 11-26M397 98c3-10 8-17 13-22M380 97c1-9 3-15 6-21' stroke='%23c7d3b7' stroke-width='2.3' opacity='0.4'/%3E%3Cpath d='M526 72c2-10 6-17 10-22M534 74c3-9 7-15 12-20' stroke='%23bac7a8' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M118 228c2-12 7-21 12-27M127 230c3-10 8-17 13-22M110 229c1-9 3-16 6-21' stroke='%23b9c7a7' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M292 198c2-11 6-19 10-25M301 200c3-9 7-16 12-21M284 199c0-8 3-15 6-20' stroke='%23cbd6bc' stroke-width='2.3' opacity='0.42'/%3E%3Cpath d='M468 256c2-11 6-19 11-25M477 258c3-10 8-16 12-21M460 257c1-8 3-14 6-19' stroke='%23b5c3a3' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M68 378c2-11 6-19 11-25M77 380c3-10 8-16 12-21M60 379c0-8 3-15 6-20' stroke='%23c5d1b5' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M236 346c2-12 7-20 11-26M245 348c3-10 8-17 13-22M228 347c1-9 3-15 6-21' stroke='%23b7c5a5' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M412 394c2-11 6-19 10-25M421 396c3-9 7-16 12-21M404 395c0-8 3-15 6-20' stroke='%23c9d5ba' stroke-width='2.3' opacity='0.4'/%3E%3Cpath d='M538 348c2-10 6-18 10-23M546 350c3-9 7-15 11-19' stroke='%23bcc9aa' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M146 518c2-11 6-19 11-25M155 520c3-10 8-16 12-21M138 519c1-8 3-15 6-20' stroke='%23b8c6a6' stroke-width='2.2' opacity='0.37'/%3E%3Cpath d='M328 542c2-11 6-19 10-25M337 544c3-9 7-16 12-21M320 543c0-8 3-15 6-20' stroke='%23c6d2b6' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M492 516c2-11 6-19 11-25M501 518c3-10 8-16 12-21M484 517c1-8 3-14 6-19' stroke='%23b6c4a4' stroke-width='2.1' opacity='0.36'/%3E%3C/g%3E%3Cuse href='%23daisy' transform='translate(152 138) scale(0.92) rotate(12)'/%3E%3Cuse href='%23daisy' transform='translate(468 172) scale(0.8) rotate(-18)'/%3E%3Cuse href='%23daisy' transform='translate(316 352) scale(0.96) rotate(24)'/%3E%3Cuse href='%23daisy' transform='translate(114 476) scale(0.82) rotate(-8)'/%3E%3Cuse href='%23daisy' transform='translate(498 458) scale(0.86) rotate(16)'/%3E%3C/svg%3E")
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper)
+    }
+
+    body {
+      position: relative;
+      z-index: 0;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      background-color: transparent;
+      background-image: var(--meadow-bg);
+      background-size: 600px 600px;
+      background-repeat: repeat
+    }
+
+    /* 화면 전체에 고정된 자연스러운 수채화 명암 레이어로 타일 반복감을 완전히 중화 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 65% at 18% 22%, rgba(249, 250, 243, .42), transparent 70%),
+        radial-gradient(ellipse 90% 75% at 82% 55%, rgba(212, 223, 197, .34), transparent 72%),
+        radial-gradient(ellipse 80% 70% at 35% 88%, rgba(244, 247, 236, .38), transparent 68%)
+    }
+
+    /* intro.mp4 재생 완료 전까지 스크롤 완전 차단 */
+    html.scroll-locked,
+    body.scroll-locked {
+      overflow: hidden !important;
+      height: 100svh;
+      overscroll-behavior: none
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 400
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .24em;
+      text-transform: uppercase
+    }
+
+    /* HERO: intro.mp4 시작화면 그대로 노출 -> 터치 시 재생 -> 어두워짐 없이 loop.mp4 전환 */
+    .hero {
+      height: 100svh;
+      min-height: 560px;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      color: #fff;
+      isolation: isolate;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .hero.is-playing-intro {
+      cursor: default
+    }
+
+    .hero.is-looping {
+      cursor: auto
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(var(--hero-scale, 1));
+      will-change: transform, opacity
+    }
+
+    /* loop.mp4는 아래 레이어에서 항상 준비된 상태를 유지하여 전환 시 디코더 지연을 방지 */
+    .hero-loop {
+      z-index: 1;
+      opacity: 1
+    }
+
+    /* intro.mp4는 위 레이어에서 시작 화면을 보여주고, 재생 종료 직전 부드럽게 페이드아웃 */
+    .hero-intro {
+      z-index: 2;
+      opacity: 1;
+      transition: opacity .35s linear
+    }
+
+    .hero.is-looping .hero-intro {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    /* 루프 전환 후 나타나는 '아래로 스크롤하세요' 안내 (화면을 어둡게 덮지 않고 글자만 선명히 표시) */
+    .scroll-cue {
+      position: absolute;
+      z-index: 4;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      letter-spacing: .22em;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s .25s ease
+    }
+
+    .hero.is-looping .scroll-cue {
+      opacity: 1
+    }
+
+    .scroll-cue::after {
+      content: "";
+      width: 1px;
+      height: 40px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+      transform-origin: top;
+      animation: cuePulse 1.7s infinite
+    }
+
+    .sound {
+      position: absolute;
+      z-index: 5;
+      right: 18px;
+      bottom: 22px;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 30px;
+      color: white;
+      background: rgba(0, 0, 0, .28);
+      backdrop-filter: blur(4px);
+      font-size: 9px;
+      letter-spacing: .14em;
+      cursor: pointer
+    }
+
+    /* INTRO */
+    .section {
+      padding: clamp(80px, 13vw, 160px) 7vw;
+      background: transparent
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .intro-text {
+      max-width: 720px;
+      margin: auto
+    }
+
+    .intro-text h2 {
+      font: 400 clamp(42px, 8vw, 86px)/.98 var(--serif);
+      margin: 24px 0
+    }
+
+    .intro-text p {
+      max-width: 450px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.95
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* 풀밭 배경과 사진이 명확히 구분되도록 은은한 프레임·그림자 적용 */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c5b8a5, #6c655b 52%, #292722);
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 16px 42px rgba(36, 44, 30, .11);
+      max-width: 1200px;
+      margin: 58px auto 0;
+      height: 72vh;
+      min-height: 420px
+    }
+
+    .photo-frame img {
+      position: absolute;
+      inset: 0;
+      transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+      transform: scale(1.04)
+    }
+
+    .photo-frame.is-visible img {
+      transform: scale(1)
+    }
+
+    .photo-caption {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px auto 0;
+      max-width: 1200px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase
+    }
+
+    /* SCROLL-CONTROLLED STORY */
+    .story-scroll {
+      height: 300vh;
+      position: relative;
+      background: #151411
+    }
+
+    .story-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      color: white;
+      background: #28251f
+    }
+
+    .story-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .5s ease;
+      will-change: opacity;
+      background: linear-gradient(140deg, #a89984, #62594c 48%, #211f1c)
+    }
+
+    .story-layer:first-child {
+      opacity: 1
+    }
+
+    .story-layer img {
+      opacity: .65
+    }
+
+    .story-pin::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, .72), transparent 72%);
+      pointer-events: none
+    }
+
+    .story-copy {
+      position: absolute;
+      z-index: 2;
+      left: 8vw;
+      bottom: 12vh;
+      max-width: 520px;
+      pointer-events: none
+    }
+
+    .story-copy .eyebrow {
+      opacity: .8
+    }
+
+    .story-copy h2 {
+      font: 400 clamp(48px, 10vw, 112px)/.88 var(--serif);
+      white-space: pre-line;
+      margin: 18px 0
+    }
+
+    .story-copy p {
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 340px;
+      color: rgba(255, 255, 255, .84)
+    }
+
+    .story-index {
+      position: absolute;
+      z-index: 2;
+      top: 8vh;
+      right: 8vw;
+      font-size: 10px;
+      letter-spacing: .2em
+    }
+
+    .story-progress {
+      position: absolute;
+      z-index: 2;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: rgba(255, 255, 255, .18)
+    }
+
+    .story-progress span {
+      display: block;
+      height: 100%;
+      width: calc(var(--progress)*100%);
+      background: white
+    }
+
+    /* EDITORIAL GALLERY (MOMENT 01 ~ 04) */
+    .details {
+      padding-top: 120px;
+      padding-bottom: 84px
+    }
+
+    .editorial-gallery {
+      padding: clamp(72px, 10vw, 130px) 7vw clamp(96px, 12vw, 160px);
+      background: rgba(225, 233, 214, .42);
+      border-top: 1px solid rgba(45, 56, 38, .08);
+      border-bottom: 1px solid rgba(45, 56, 38, .08)
+    }
+
+    .editorial-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(44px, 6vw, 72px)
+    }
+
+    .moment-item {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 1s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1);
+      will-change: transform, opacity
+    }
+
+    .moment-item.is-visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .moment-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: linear-gradient(135deg, #b7a994, #635b50 55%, #292722);
+      border: 1px solid rgba(255, 255, 255, .78);
+      box-shadow: 0 14px 36px rgba(36, 44, 30, .10);
+      clip-path: inset(8% 0 8% 0);
+      transition: clip-path 1.25s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .moment-item.is-visible .moment-media {
+      clip-path: inset(0 0 0 0)
+    }
+
+    .moment-item:nth-child(2) .moment-media {
+      aspect-ratio: 3 / 3.4
+    }
+
+    .moment-item:nth-child(3) .moment-media {
+      aspect-ratio: 3 / 3.4
+    }
+
+    .moment-media img {
+      position: absolute;
+      inset: 0;
+      transform: scale(1.1);
+      transition: transform 1.45s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .moment-item.is-visible .moment-media img {
+      transform: scale(1)
+    }
+
+    .moment-item:hover .moment-media img {
+      transform: scale(1.035)
+    }
+
+    .moment-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(37, 40, 32, .16);
+      font-size: 9px;
+      letter-spacing: .2em;
+      color: #565d4e
+    }
+
+    @media(min-width:720px) {
+      .editorial-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: clamp(36px, 6vw, 84px);
+        row-gap: clamp(56px, 7vw, 96px);
+        align-items: start
+      }
+
+      .moment-item:nth-child(even) {
+        margin-top: 68px
+      }
+
+      .moment-item:nth-child(2) {
+        transition-delay: .14s
+      }
+
+      .moment-item:nth-child(3) {
+        transition-delay: .06s
+      }
+
+      .moment-item:nth-child(4) {
+        transition-delay: .2s
+      }
+    }
+
+    /* CLOSING & GIFT ACCOUNT SECTION */
+    .closing {
+      min-height: 100svh;
+      padding: 100px 7vw 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: transparent
+    }
+
+    .closing h2 {
+      font: 400 clamp(58px, 12vw, 128px)/.86 var(--serif);
+      margin: 25px 0
+    }
+
+    .closing p {
+      max-width: 410px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9
+    }
+
+    .closing-photo {
+      width: min(88vw, 850px);
+      height: 55vh;
+      min-height: 300px;
+      margin: 35px auto 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #b7a994, #635b50 55%, #292722);
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 16px 42px rgba(36, 44, 30, .11)
+    }
+
+    /* 마음 전하실 곳 */
+    .gift-section {
+      width: min(100%, 440px);
+      margin: 72px auto 0;
+      text-align: left
+    }
+
+    .gift-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(37, 40, 32, .22)
+    }
+
+    .gift-flower {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      color: #df7d7d
+    }
+
+    .gift-header h3 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--ink)
+    }
+
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .gift-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .gift-btn {
+      width: min(100%, 270px);
+      padding: 15px 24px;
+      border: 1px solid rgba(37, 40, 32, .12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(4px);
+      color: #2f3428;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(36, 44, 30, .05);
+      transition: background .25s ease, transform .2s ease
+    }
+
+    .gift-btn:hover {
+      background: rgba(255, 255, 255, .94)
+    }
+
+    .gift-btn:active {
+      transform: scale(.985)
+    }
+
+    .gift-chevron {
+      width: 12px;
+      height: 12px;
+      opacity: .55;
+      transition: transform .3s ease
+    }
+
+    .gift-btn[aria-expanded="true"] .gift-chevron {
+      transform: rotate(180deg)
+    }
+
+    .gift-panel {
+      width: 100%;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .36s cubic-bezier(.2, .7, .2, 1), opacity .28s ease, margin-top .36s ease;
+      margin-top: 0
+    }
+
+    .gift-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px
+    }
+
+    .gift-panel-inner {
+      overflow: hidden
+    }
+
+    .account-card {
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(37, 40, 32, .12);
+      border-radius: 14px;
+      padding: 6px 18px
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(37, 40, 32, .08)
+    }
+
+    .account-row:last-child {
+      border-bottom: none
+    }
+
+    .account-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .account-role {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .account-text {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -.01em
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border: 1px solid rgba(37, 40, 32, .22);
+      border-radius: 999px;
+      background: #f6f8f2;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease
+    }
+
+    .copy-btn:hover {
+      background: var(--ink);
+      color: #f6f8f2
+    }
+
+    .copy-btn.is-copied {
+      background: var(--ink);
+      color: #f6f8f2;
+      border-color: var(--ink)
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 56px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 9px;
+      letter-spacing: .2em
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: transparent;
+      font-size: 8px;
+      letter-spacing: .22em;
+      color: var(--muted)
+    }
+
+    @keyframes cuePulse {
+
+      0%,
+      100% {
+        transform: scaleY(.65);
+        opacity: .4
+      }
+
+      50% {
+        transform: scaleY(1);
+        opacity: 1
+      }
+    }
+
+    @media(min-width:900px) {
+      .story-copy {
+        left: 12vw
+      }
+
+      .story-index {
+        right: 12vw
+      }
+
+      .photo-frame {
+        height: 78vh
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      .reveal,
+      .moment-item {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      .moment-media {
+        clip-path: none;
+        transition: none
+      }
+
+      .moment-media img {
+        transform: none;
+        transition: none
+      }
+
+      .scroll-cue::after {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body class="scroll-locked">
+  <!-- 배경 음악: intro.mp4 재생 시작 후 1.15초(1,150ms) 뒤부터 무한 루프 재생 -->
+  <audio id="bgmAudio" loop preload="auto">
+    <source src="bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="hero" id="top" role="button" tabindex="0" aria-label="화면을 터치하여 영상 재생">
+    <!-- loop.mp4: 아래 레이어에서 대기 후 intro.mp4 종료 직전 끊김 없이 이어서 무음 루프 재생 -->
+    <video class="hero-media hero-loop" id="loopVideo" loop muted playsinline webkit-playsinline preload="auto">
+      <source src="loop.mp4" type="video/mp4">
+    </video>
+
+    <!-- intro.mp4: 초기 진입 시 시작 프레임을 보여주고 클릭/터치 시 1회 재생 -->
+    <video class="hero-media hero-intro" id="introVideo" playsinline webkit-playsinline preload="auto">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+
+    <!-- intro.mp4 재생 완료 후 나타나는 스크롤 유도 -->
+    <div class="scroll-cue">아래로 스크롤하세요</div>
+    <button class="sound" id="soundToggle" type="button">소리끄기 · TAP</button>
+  </section>
+
+  <section class="section center">
+    <div class="intro-text reveal">
+      <div class="eyebrow">A little story of us</div>
+      <h2>Some moments<br>stay forever.</h2>
+      <p>Some days pass quietly. Some days become a part of us. We wanted to keep a little piece of this day, and share
+        it with the people we love.</p>
+    </div>
+    <div class="photo-frame reveal"><img loading="lazy"
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85"
+        alt="Wedding celebration" onerror="this.style.display='none'"></div>
+    <div class="photo-caption"><span>A moment in time</span><span>01 / 05</span></div>
+  </section>
+
+  <section class="story-scroll" id="story">
+    <div class="story-pin">
+      <div class="story-layer"><img loading="lazy"
+          src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1800&q=85"
+          alt="Wedding moment one" onerror="this.style.display='none'"></div>
+      <div class="story-layer"><img loading="lazy"
+          src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85"
+          alt="Wedding moment two" onerror="this.style.display='none'"></div>
+      <div class="story-layer"><img loading="lazy"
+          src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=85"
+          alt="Wedding moment three" onerror="this.style.display='none'"></div>
+      <div class="story-index" id="storyIndex">01 — 03</div>
+      <div class="story-copy">
+        <div class="eyebrow">The day we said yes</div>
+        <h2 id="storyTitle">A day\nin bloom.</h2>
+        <p id="storyText">Surrounded by love, laughter, and the people who make life beautiful.</p>
+      </div>
+      <div class="story-progress"><span></span></div>
+    </div>
+  </section>
+
+  <section class="section center details">
+    <div class="intro-text reveal">
+      <div class="eyebrow">Little details</div>
+      <h2>The beauty<br>in between.</h2>
+      <p>Not just the big moments, but the little ones. A glance, a laugh, a hand held a little tighter.</p>
+    </div>
+  </section>
+
+  <section class="editorial-gallery" id="gallery">
+    <div class="editorial-grid">
+      <article class="moment-item">
+        <div class="moment-media">
+          <img loading="lazy"
+            src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1300&q=85"
+            alt="Wedding detail one" onerror="this.style.display='none'">
+        </div>
+        <div class="moment-meta"><span>MOMENT 01</span><span>01 / 04</span></div>
+      </article>
+
+      <article class="moment-item">
+        <div class="moment-media">
+          <img loading="lazy"
+            src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1300&q=85"
+            alt="Wedding moment two" onerror="this.style.display='none'">
+        </div>
+        <div class="moment-meta"><span>MOMENT 02</span><span>02 / 04</span></div>
+      </article>
+
+      <article class="moment-item">
+        <div class="moment-media">
+          <img loading="lazy"
+            src="https://images.unsplash.com/photo-1515861461225-1488dfb7b8b4?auto=format&fit=crop&w=1300&q=85"
+            alt="Wedding flowers" onerror="this.style.display='none'">
+        </div>
+        <div class="moment-meta"><span>MOMENT 03</span><span>03 / 04</span></div>
+      </article>
+
+      <article class="moment-item">
+        <div class="moment-media">
+          <img loading="lazy"
+            src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1300&q=85"
+            alt="Wedding reception" onerror="this.style.display='none'">
+        </div>
+        <div class="moment-meta"><span>MOMENT 04</span><span>04 / 04</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="eyebrow reveal">And so, it begins</div>
+    <h2 class="reveal">Forever,<br>with you.</h2>
+    <p class="reveal">Thank you for being a part of our story, in one way or another. This is only the beginning.</p>
+    <div class="closing-photo reveal"><img loading="lazy"
+        src="https://images.unsplash.com/photo-1523438885200-e5c2b4e9c8b8?auto=format&fit=crop&w=1800&q=85"
+        alt="Couple at sunset" onerror="this.style.display='none'"></div>
+
+    <!-- 마음 전하실 곳 -->
+    <div class="gift-section reveal">
+      <div class="gift-header">
+        <svg class="gift-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 2.5c1.6 0 2.8 1.5 2.4 3.1-.3 1.1-.9 2-1.5 2.6.8-.4 1.9-.7 3-.5 1.6.3 2.5 1.9 1.9 3.4-.5 1.2-1.5 1.9-2.4 2.3.9.2 1.9.7 2.5 1.7.9 1.4.3 3.2-1.2 3.9-1.2.5-2.4.3-3.3-.2.3.9.4 2-.2 3-.8 1.4-2.6 1.7-3.8.6-1-.8-1.3-2-1.2-3-.7.7-1.7 1.3-2.9 1.1-1.6-.2-2.6-1.8-2.1-3.3.4-1.1 1.3-1.9 2.2-2.3-.9-.1-2-.6-2.7-1.6-.9-1.3-.4-3.2 1.1-3.9 1.1-.5 2.3-.4 3.2.1-.4-.9-.6-2-.1-3 .6-1.4 2.1-2.2 3.1-2.2z" />
+          <circle cx="12" cy="12.3" r="1.9" fill="#f7e3d4" />
+        </svg>
+        <h3>마음 전하실 곳</h3>
+      </div>
+
+      <div class="gift-list">
+        <!-- 신랑측 계좌번호 -->
+        <div class="gift-group">
+          <button class="gift-btn" type="button" aria-expanded="false" aria-controls="groomAccounts">
+            <span>신랑측 계좌번호 확인하기</span>
+            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="gift-panel" id="groomAccounts">
+            <div class="gift-panel-inner">
+              <div class="account-card">
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신랑</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신랑 혼주</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 신부측 계좌번호 -->
+        <div class="gift-group">
+          <button class="gift-btn" type="button" aria-expanded="false" aria-controls="brideAccounts">
+            <span>신부측 계좌번호 확인하기</span>
+            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="gift-panel" id="brideAccounts">
+            <div class="gift-panel-inner">
+              <div class="account-card">
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신부</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신부 혼주</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="back-top" href="#top">BACK TO THE BEGINNING ↑</a>
+  </section>
+  <footer>MADE WITH LOVE</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 새로고침 시 항상 최상단에서 시작하도록 설정
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+
+      const BGM_DELAY_MS = 1.15 * 1000; // intro 재생 시작 후 1.15초 (1,150ms)
+      const CROSSFADE_LEAD_SEC = 0.35; // intro.mp4 종료 0.35초 전에 loop.mp4를 먼저 시작해 끊김 제거
+
+      const hero = document.querySelector('.hero');
+      const introVideo = document.getElementById('introVideo');
+      const loopVideo = document.getElementById('loopVideo');
+      const bgmAudio = document.getElementById('bgmAudio');
+      const soundToggle = document.getElementById('soundToggle');
+
+      // loop.mp4는 오디오가 없는 무음 루프 영상으로 고정
+      loopVideo.muted = true;
+
+      let isScrollLocked = true;
+      let introStarted = false;
+      let loopTransitionStarted = false;
+      let loopPrimed = false;
+      let isAudioMuted = false; // 사용자 첫 터치 시 소리 켜진 상태로 시작
+      let bgmPrimed = false;
+      let bgmScheduled = false;
+      let bgmStarted = false;
+      let bgmTimerId = null;
+
+      function lockScroll() {
+        isScrollLocked = true;
+        document.documentElement.classList.add('scroll-locked');
+        document.body.classList.add('scroll-locked');
+        window.scrollTo(0, 0);
+      }
+
+      function unlockScroll() {
+        isScrollLocked = false;
+        document.documentElement.classList.remove('scroll-locked');
+        document.body.classList.remove('scroll-locked');
+      }
+
+      // 잠금 상태일 때 마우스 휠, 모바일 터치 드래그, 방향키/스페이스바 스크롤 방지
+      function preventScrollEvent(e) {
+        if (isScrollLocked) {
+          e.preventDefault();
+        }
+      }
+
+      function preventKeyScroll(e) {
+        if (!isScrollLocked) return;
+        const blockedKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Home', 'End'];
+        if (blockedKeys.includes(e.key)) {
+          e.preventDefault();
+        }
+      }
+
+      window.addEventListener('wheel', preventScrollEvent, { passive: false });
+      window.addEventListener('touchmove', preventScrollEvent, { passive: false });
+      window.addEventListener('keydown', preventKeyScroll, { passive: false });
+
+      function updateSoundButtonLabel() {
+        soundToggle.textContent = isAudioMuted ? '소리켜기 · TAP' : '소리끄기 · TAP';
+      }
+
+      // 모바일 브라우저에서도 재생 전 intro.mp4의 시작 프레임이 즉시 보이도록 첫 프레임을 디코딩
+      function showIntroFirstFrame() {
+        if (introStarted || loopTransitionStarted) return;
+        try {
+          if (introVideo.readyState >= 1 && introVideo.currentTime < 0.001) {
+            introVideo.currentTime = 0.001;
+          }
+        } catch (err) { }
+      }
+
+      introVideo.addEventListener('loadedmetadata', showIntroFirstFrame, { once: true });
+      introVideo.addEventListener('loadeddata', showIntroFirstFrame, { once: true });
+
+      // 첫 터치 시 loop.mp4의 비디오 디코더를 미리 활성화해 전환 순간 멈춤/깜빡임 방지
+      function primeLoopVideo() {
+        if (loopPrimed || loopTransitionStarted) return;
+        loopPrimed = true;
+        loopVideo.muted = true;
+        const p = loopVideo.play();
+        if (p && p.then) {
+          p.then(() => {
+            if (!loopTransitionStarted) {
+              loopVideo.pause();
+              loopVideo.currentTime = 0;
+            }
+          }).catch(() => {
+            loopPrimed = false;
+          });
+        }
+      }
+
+      // 모바일 브라우저에서 오디오 재생이 차단되지 않도록 첫 터치 시 오디오 활성화
+      function primeBgmAudio() {
+        if (bgmPrimed) return;
+        bgmPrimed = true;
+        bgmAudio.muted = true;
+        const p = bgmAudio.play();
+        if (p && p.then) {
+          p.then(() => {
+            if (!bgmStarted) {
+              bgmAudio.pause();
+              bgmAudio.currentTime = 0;
+            }
+            bgmAudio.muted = isAudioMuted;
+          }).catch(() => {
+            bgmPrimed = false;
+          });
+        }
+      }
+
+      // 1.15초 도달 시 bgm.mp3 무한 루프 재생 시작
+      function startBgmLoop() {
+        if (bgmStarted) return;
+        bgmStarted = true;
+        bgmAudio.currentTime = 0;
+        bgmAudio.muted = isAudioMuted;
+        const p = bgmAudio.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            const resumeOnInteract = () => {
+              bgmAudio.muted = isAudioMuted;
+              bgmAudio.play().catch(() => { });
+            };
+            window.addEventListener('pointerdown', resumeOnInteract, { once: true });
+            window.addEventListener('keydown', resumeOnInteract, { once: true });
+          });
+        }
+      }
+
+      // intro.mp4 재생 시작 시점부터 1.15초 타이머 가동
+      function scheduleBgmStart() {
+        if (bgmScheduled || bgmStarted) return;
+        bgmScheduled = true;
+        bgmTimerId = window.setTimeout(() => {
+          bgmTimerId = null;
+          startBgmLoop();
+        }, BGM_DELAY_MS);
+      }
+
+      // intro.mp4 종료 직전(또는 종료 시) 무음 loop.mp4를 먼저 시작하고 부드럽게 크로스페이드
+      function switchToLoopAndUnlock() {
+        if (loopTransitionStarted) return;
+        loopTransitionStarted = true;
+
+        loopVideo.muted = true;
+        const loopPromise = loopVideo.play();
+        if (loopPromise && loopPromise.catch) {
+          loopPromise.catch(() => { });
+        }
+
+        // intro.mp4 파일 오류 등으로 타이머가 시작되지 못했을 경우 즉시 bgm.mp3 시작
+        if (!bgmScheduled && !bgmStarted) {
+          startBgmLoop();
+        }
+
+        hero.classList.remove('is-playing-intro');
+        hero.classList.add('is-looping');
+        hero.removeAttribute('role');
+        hero.removeAttribute('tabindex');
+        unlockScroll();
+        requestUpdate();
+
+        // 크로스페이드 완료 후 introVideo 정지 및 숨김 처리
+        window.setTimeout(() => {
+          introVideo.pause();
+          introVideo.style.display = 'none';
+        }, 420);
+      }
+
+      // intro.mp4 재생 중 남은 시간을 매 프레임 감시하여 끝나기 직전에 자연스럽게 loop.mp4로 연결
+      function monitorIntroHandOff() {
+        if (loopTransitionStarted) return;
+        if (
+          !introVideo.paused &&
+          Number.isFinite(introVideo.duration) &&
+          introVideo.duration > 0.6 &&
+          introVideo.duration - introVideo.currentTime <= CROSSFADE_LEAD_SEC
+        ) {
+          switchToLoopAndUnlock();
+          return;
+        }
+        window.requestAnimationFrame(monitorIntroHandOff);
+      }
+
+      function startIntroPlayback() {
+        if (introStarted || loopTransitionStarted) return;
+        introStarted = true;
+        hero.classList.add('is-playing-intro');
+
+        primeLoopVideo();
+        primeBgmAudio();
+
+        try {
+          introVideo.currentTime = 0;
+        } catch (err) { }
+
+        introVideo.muted = isAudioMuted;
+        const playPromise = introVideo.play();
+        if (playPromise && playPromise.then) {
+          playPromise.then(() => {
+            scheduleBgmStart();
+            window.requestAnimationFrame(monitorIntroHandOff);
+          }).catch(() => {
+            // 브라우저 정책상 유음 재생이 제한된 경우 무음으로 즉시 재생 보장
+            isAudioMuted = true;
+            introVideo.muted = true;
+            bgmAudio.muted = true;
+            updateSoundButtonLabel();
+            introVideo.play().then(() => {
+              scheduleBgmStart();
+              window.requestAnimationFrame(monitorIntroHandOff);
+            }).catch(() => {
+              switchToLoopAndUnlock();
+            });
+          });
+        } else {
+          scheduleBgmStart();
+          window.requestAnimationFrame(monitorIntroHandOff);
+        }
+      }
+
+      lockScroll();
+      updateSoundButtonLabel();
+      showIntroFirstFrame();
+
+      // 첫 화면 클릭 또는 터치 시 intro.mp4 재생
+      hero.addEventListener('click', function (e) {
+        if (e.target.closest('#soundToggle')) return;
+        startIntroPlayback();
+      });
+
+      hero.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !introStarted) {
+          e.preventDefault();
+          startIntroPlayback();
+        }
+      });
+
+      // intro.mp4 실제 재생 시작 시점에도 타이머 보장
+      introVideo.addEventListener('playing', scheduleBgmStart, { once: true });
+
+      // 만약 사전 전환 이전에 끝났을 경우를 대비한 안전장치
+      introVideo.addEventListener('ended', switchToLoopAndUnlock);
+
+      // intro.mp4 파일 로드 실패 시 페이지가 잠기지 않도록 루프 모드로 전환
+      introVideo.addEventListener('error', function () {
+        introVideo.style.display = 'none';
+        switchToLoopAndUnlock();
+      });
+
+      loopVideo.addEventListener('error', function () {
+        loopVideo.style.display = 'none';
+      });
+
+      // 우측 하단 사운드 버튼 (intro.mp4 및 bgm.mp3 음소거 상태 연동, loop.mp4는 항상 무음)
+      soundToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        isAudioMuted = !isAudioMuted;
+        introVideo.muted = isAudioMuted;
+        bgmAudio.muted = isAudioMuted;
+        loopVideo.muted = true;
+        updateSoundButtonLabel();
+
+        if (!introStarted) {
+          primeBgmAudio();
+        }
+
+        if (!isAudioMuted) {
+          if (bgmStarted && bgmAudio.paused) {
+            bgmAudio.play().catch(() => { });
+          }
+          if (introStarted && !loopTransitionStarted && introVideo.paused) {
+            introVideo.play().catch(() => { });
+          }
+        }
+      });
+
+      // 스크롤 등장 애니메이션
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal, .moment-item');
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+        revealItems.forEach(el => observer.observe(el));
+      } else {
+        revealItems.forEach(el => el.classList.add('is-visible'));
+      }
+
+      const story = document.querySelector('.story-scroll');
+      const layers = Array.from(document.querySelectorAll('.story-layer'));
+      const storyTitle = document.getElementById('storyTitle');
+      const storyText = document.getElementById('storyText');
+      const storyIndex = document.getElementById('storyIndex');
+      const gallery = document.getElementById('gallery');
+      const momentItems = Array.from(document.querySelectorAll('.moment-item'));
+      const titles = ['A day\nin bloom.', 'All around\nus, love.', 'Here begins\nforever.'];
+      const texts = [
+        'Surrounded by love, laughter, and the people who make life beautiful.',
+        'A moment made brighter by every familiar face and every warm embrace.',
+        'A memory we will carry, long after the flowers have faded.'
+      ];
+      let ticking = false;
+
+      function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+      function update() {
+        ticking = false;
+        const vh = window.innerHeight;
+        // 루프 상태일 때만 첫 화면 스크롤 줌 효과 적용
+        const heroRect = hero.getBoundingClientRect();
+        const heroProgress = loopTransitionStarted ? clamp(-heroRect.top / Math.max(1, heroRect.height), 0, 1) : 0;
+        hero.style.setProperty('--hero-scale', (1 + heroProgress * 0.18).toFixed(3));
+
+        // 3단 스토리 크로스페이드
+        const storyRect = story.getBoundingClientRect();
+        const storyRange = Math.max(1, story.offsetHeight - vh);
+        const storyProgress = clamp(-storyRect.top / storyRange, 0, 1);
+        const sceneFloat = storyProgress * (layers.length - 1);
+        const active = Math.min(layers.length - 1, Math.floor(sceneFloat + 0.0001));
+        const local = sceneFloat - active;
+        layers.forEach((layer, i) => {
+          let opacity = 0;
+          if (i === active) opacity = 1 - local;
+          if (i === active + 1) opacity = local;
+          if (storyProgress >= 1 && i === layers.length - 1) opacity = 1;
+          layer.style.opacity = String(clamp(opacity, 0, 1));
+        });
+        storyTitle.textContent = titles[active];
+        storyText.textContent = texts[active];
+        storyIndex.textContent = '0' + (active + 1) + ' — 0' + layers.length;
+        story.style.setProperty('--progress', storyProgress.toFixed(3));
+
+        // 데스크톱 MOMENT 01~04 패럴랙스
+        if (!reduceMotion && window.innerWidth >= 720 && gallery) {
+          const gRect = gallery.getBoundingClientRect();
+          const gCenter = (gRect.top + gRect.height * 0.5 - vh * 0.5) / vh;
+          const shift = clamp(gCenter, -1, 1) * 18;
+          momentItems.forEach((item, idx) => {
+            if (item.classList.contains('is-visible')) {
+              const dir = idx % 2 === 0 ? -1 : 1;
+              item.style.transform = 'translate3d(0,' + (shift * dir).toFixed(1) + 'px,0)';
+            }
+          });
+        } else {
+          momentItems.forEach(item => {
+            if (item.classList.contains('is-visible')) item.style.transform = '';
+          });
+        }
+      }
+      function requestUpdate() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+      window.addEventListener('load', requestUpdate);
+      update();
+
+      // 계좌번호 아코디언 토글
+      document.querySelectorAll('.gift-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          if (!panel) return;
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          panel.classList.toggle('is-open', !isOpen);
+        });
+      });
+
+      // 계좌번호 복사 기능
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-copy') || '';
+          const finishCopy = () => {
+            btn.textContent = '복사됨';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = '복사';
+              btn.classList.remove('is-copied');
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(finishCopy).catch(() => { });
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            finishCopy();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
