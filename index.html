@@ -5,7 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1e7">
-  <title>Our Wedding Story — Interactive Video Prototype</title>
+  <title>배종빈 & 김신우 — Wedding Invitation</title>
+  <!-- 저전력 모드에서도 첫 화면이 즉시 표시되도록 poster.jpg 최우선 프리로드 -->
+  <link rel="preload" as="image" href="poster.jpg">
   <style>
     :root {
       --paper: #eef1e7;
@@ -80,7 +82,7 @@
       text-transform: uppercase
     }
 
-    /* HERO: intro.mp4 시작화면 그대로 노출 -> 터치 시 재생 -> 어두워짐 없이 loop.mp4 전환 */
+    /* HERO: 저전력 모드에서도 poster.jpg로 시작화면 즉시 노출 -> 터치 시 재생 -> 끊김 없이 loop.mp4 전환 */
     .hero {
       height: 100svh;
       min-height: 560px;
@@ -90,7 +92,9 @@
       color: #fff;
       isolation: isolate;
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none
     }
 
     .hero.is-playing-intro {
@@ -108,28 +112,41 @@
       height: 100%;
       object-fit: cover;
       transform: scale(var(--hero-scale, 1));
-      will-change: transform, opacity
+      will-change: transform, opacity;
+      pointer-events: none
     }
 
-    /* loop.mp4는 아래 레이어에서 항상 준비된 상태를 유지하여 전환 시 디코더 지연을 방지 */
+    /* 1층: loop.mp4 (intro.mp4 종료 시 그대로 드러남) */
     .hero-loop {
       z-index: 1;
       opacity: 1
     }
 
-    /* intro.mp4는 위 레이어에서 시작 화면을 보여주고, 재생 종료 직전 부드럽게 페이드아웃 */
-    .hero-intro {
+    /* 2층: poster.jpg 이미지 (저전력 모드·느린 네트워크에서 첫 프레임을 100% 보장) */
+    .hero-poster {
       z-index: 2;
+      opacity: 1;
+      transition: opacity .2s ease
+    }
+
+    .hero.is-intro-active .hero-poster,
+    .hero.is-looping .hero-poster {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    /* 3층: intro.mp4 (터치 시 1회 재생 후 부드럽게 투명해지며 loop.mp4로 전환) */
+    .hero-intro {
+      z-index: 3;
       opacity: 1;
       transition: opacity .35s linear
     }
 
     .hero.is-looping .hero-intro {
-      opacity: 0;
-      pointer-events: none
+      opacity: 0
     }
 
-    /* 루프 전환 후 나타나는 '아래로 스크롤하세요' 안내 (화면을 어둡게 덮지 않고 글자만 선명히 표시) */
+    /* 루프 전환 후 나타나는 '아래로 스크롤하세요' 안내 */
     .scroll-cue {
       position: absolute;
       z-index: 4;
@@ -139,7 +156,7 @@
       font-size: 9px;
       letter-spacing: .22em;
       color: #fff;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, .32);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -158,8 +175,8 @@
       content: "";
       width: 1px;
       height: 40px;
-      background: rgba(255, 255, 255, .9);
-      box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .28);
       transform-origin: top;
       animation: cuePulse 1.7s infinite
     }
@@ -175,6 +192,7 @@
       color: white;
       background: rgba(0, 0, 0, .28);
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       font-size: 9px;
       letter-spacing: .14em;
       cursor: pointer
@@ -219,7 +237,6 @@
       transform: translateY(0)
     }
 
-    /* 풀밭 배경과 사진이 명확히 구분되도록 은은한 프레임·그림자 적용 */
     .photo-frame {
       position: relative;
       overflow: hidden;
@@ -546,6 +563,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, .78);
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       color: #2f3428;
       font-family: var(--sans);
       font-size: 14px;
@@ -601,6 +619,7 @@
     .account-card {
       background: rgba(255, 255, 255, .86);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(37, 40, 32, .12);
       border-radius: 14px;
       padding: 6px 18px
@@ -743,13 +762,16 @@
   </audio>
 
   <section class="hero" id="top" role="button" tabindex="0" aria-label="화면을 터치하여 영상 재생">
-    <!-- loop.mp4: 아래 레이어에서 대기 후 intro.mp4 종료 직전 끊김 없이 이어서 무음 루프 재생 -->
-    <video class="hero-media hero-loop" id="loopVideo" loop muted playsinline webkit-playsinline preload="auto">
+    <!-- 1층: loop.mp4 (intro.mp4 종료 시 그대로 드러나 무음 무한 루프) -->
+    <video class="hero-media hero-loop" id="loopVideo" poster="poster.jpg" loop muted playsinline webkit-playsinline preload="auto">
       <source src="loop.mp4" type="video/mp4">
     </video>
 
-    <!-- intro.mp4: 초기 진입 시 시작 프레임을 보여주고 클릭/터치 시 1회 재생 -->
-    <video class="hero-media hero-intro" id="introVideo" playsinline webkit-playsinline preload="auto">
+    <!-- 2층: 저전력 모드에서도 시작 프레임을 즉시 보장하는 정지 이미지 레이어 -->
+    <img class="hero-media hero-poster" id="posterImg" src="poster.jpg" alt="" decoding="sync">
+
+    <!-- 3층: intro.mp4 (첫 터치 시 1회 재생 후 부드럽게 사라짐) -->
+    <video class="hero-media hero-intro" id="introVideo" poster="poster.jpg" playsinline webkit-playsinline preload="auto">
       <source src="intro.mp4" type="video/mp4">
     </video>
 
@@ -852,9 +874,8 @@
     <div class="gift-section reveal">
       <div class="gift-header">
         <svg class="gift-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M12 2.5c1.6 0 2.8 1.5 2.4 3.1-.3 1.1-.9 2-1.5 2.6.8-.4 1.9-.7 3-.5 1.6.3 2.5 1.9 1.9 3.4-.5 1.2-1.5 1.9-2.4 2.3.9.2 1.9.7 2.5 1.7.9 1.4.3 3.2-1.2 3.9-1.2.5-2.4.3-3.3-.2.3.9.4 2-.2 3-.8 1.4-2.6 1.7-3.8.6-1-.8-1.3-2-1.2-3-.7.7-1.7 1.3-2.9 1.1-1.6-.2-2.6-1.8-2.1-3.3.4-1.1 1.3-1.9 2.2-2.3-.9-.1-2-.6-2.7-1.6-.9-1.3-.4-3.2 1.1-3.9 1.1-.5 2.3-.4 3.2.1-.4-.9-.6-2-.1-3 .6-1.4 2.1-2.2 3.1-2.2z" />
-          <circle cx="12" cy="12.3" r="1.9" fill="#f7e3d4" />
+          <path d="M12 2.5c1.6 0 2.8 1.5 2.4 3.1-.3 1.1-.9 2-1.5 2.6.8-.4 1.9-.7 3-.5 1.6.3 2.5 1.9 1.9 3.4-.5 1.2-1.5 1.9-2.4 2.3.9.2 1.9.7 2.5 1.7.9 1.4.3 3.2-1.2 3.9-1.2.5-2.4.3-3.3-.2.3.9.4 2-.2 3-.8 1.4-2.6 1.7-3.8.6-1-.8-1.3-2-1.2-3-.7.7-1.7 1.3-2.9 1.1-1.6-.2-2.6-1.8-2.1-3.3.4-1.1 1.3-1.9 2.2-2.3-.9-.1-2-.6-2.7-1.6-.9-1.3-.4-3.2 1.1-3.9 1.1-.5 2.3-.4 3.2.1-.4-.9-.6-2-.1-3 .6-1.4 2.1-2.2 3.1-2.2z"/>
+          <circle cx="12" cy="12.3" r="1.9" fill="#f7e3d4"/>
         </svg>
         <h3>마음 전하실 곳</h3>
       </div>
@@ -864,9 +885,8 @@
         <div class="gift-group">
           <button class="gift-btn" type="button" aria-expanded="false" aria-controls="groomAccounts">
             <span>신랑측 계좌번호 확인하기</span>
-            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"
-              aria-hidden="true">
-              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
           <div class="gift-panel" id="groomAccounts">
@@ -895,9 +915,8 @@
         <div class="gift-group">
           <button class="gift-btn" type="button" aria-expanded="false" aria-controls="brideAccounts">
             <span>신부측 계좌번호 확인하기</span>
-            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"
-              aria-hidden="true">
-              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
           <div class="gift-panel" id="brideAccounts">
@@ -938,27 +957,26 @@
       }
       window.scrollTo(0, 0);
 
-      const BGM_DELAY_MS = 1.15 * 1000; // intro 재생 시작 후 1.15초 (1,150ms)
-      const CROSSFADE_LEAD_SEC = 0.35; // intro.mp4 종료 0.35초 전에 loop.mp4를 먼저 시작해 끊김 제거
+      const BGM_DELAY_MS = 1.15 * 1000; // intro.mp4 재생 시작 후 1.15초 (1,150ms)
+      const CROSSFADE_LEAD_SEC = 0.32; // intro.mp4 종료 0.32초 전에 loop.mp4로 교차 전환
 
       const hero = document.querySelector('.hero');
+      const posterImg = document.getElementById('posterImg');
       const introVideo = document.getElementById('introVideo');
       const loopVideo = document.getElementById('loopVideo');
       const bgmAudio = document.getElementById('bgmAudio');
       const soundToggle = document.getElementById('soundToggle');
 
-      // loop.mp4는 오디오가 없는 무음 루프 영상으로 고정
+      // loop.mp4는 항상 무음 루프 영상으로 고정
       loopVideo.muted = true;
 
       let isScrollLocked = true;
       let introStarted = false;
       let loopTransitionStarted = false;
-      let loopPrimed = false;
       let isAudioMuted = false; // 사용자 첫 터치 시 소리 켜진 상태로 시작
       let bgmPrimed = false;
       let bgmScheduled = false;
       let bgmStarted = false;
-      let bgmTimerId = null;
 
       function lockScroll() {
         isScrollLocked = true;
@@ -973,7 +991,6 @@
         document.body.classList.remove('scroll-locked');
       }
 
-      // 잠금 상태일 때 마우스 휠, 모바일 터치 드래그, 방향키/스페이스바 스크롤 방지
       function preventScrollEvent(e) {
         if (isScrollLocked) {
           e.preventDefault();
@@ -996,38 +1013,17 @@
         soundToggle.textContent = isAudioMuted ? '소리켜기 · TAP' : '소리끄기 · TAP';
       }
 
-      // 모바일 브라우저에서도 재생 전 intro.mp4의 시작 프레임이 즉시 보이도록 첫 프레임을 디코딩
-      function showIntroFirstFrame() {
-        if (introStarted || loopTransitionStarted) return;
+      // poster.jpg 파일이 없을 경우에만 일반 모드에서 첫 프레임 추출을 보조 실행
+      posterImg.addEventListener('error', function () {
+        posterImg.style.display = 'none';
         try {
-          if (introVideo.readyState >= 1 && introVideo.currentTime < 0.001) {
-            introVideo.currentTime = 0.001;
+          if (introVideo.readyState >= 1) {
+            introVideo.currentTime = 0.01;
           }
         } catch (err) { }
-      }
+      });
 
-      introVideo.addEventListener('loadedmetadata', showIntroFirstFrame, { once: true });
-      introVideo.addEventListener('loadeddata', showIntroFirstFrame, { once: true });
-
-      // 첫 터치 시 loop.mp4의 비디오 디코더를 미리 활성화해 전환 순간 멈춤/깜빡임 방지
-      function primeLoopVideo() {
-        if (loopPrimed || loopTransitionStarted) return;
-        loopPrimed = true;
-        loopVideo.muted = true;
-        const p = loopVideo.play();
-        if (p && p.then) {
-          p.then(() => {
-            if (!loopTransitionStarted) {
-              loopVideo.pause();
-              loopVideo.currentTime = 0;
-            }
-          }).catch(() => {
-            loopPrimed = false;
-          });
-        }
-      }
-
-      // 모바일 브라우저에서 오디오 재생이 차단되지 않도록 첫 터치 시 오디오 활성화
+      // 모바일·저전력 모드에서 오디오 재생이 차단되지 않도록 첫 터치 제스처 안에서 오디오 활성화
       function primeBgmAudio() {
         if (bgmPrimed) return;
         bgmPrimed = true;
@@ -1069,24 +1065,36 @@
       function scheduleBgmStart() {
         if (bgmScheduled || bgmStarted) return;
         bgmScheduled = true;
-        bgmTimerId = window.setTimeout(() => {
-          bgmTimerId = null;
+        window.setTimeout(() => {
           startBgmLoop();
         }, BGM_DELAY_MS);
       }
 
-      // intro.mp4 종료 직전(또는 종료 시) 무음 loop.mp4를 먼저 시작하고 부드럽게 크로스페이드
+      // 저전력 모드 및 백그라운드 복귀 시에도 loop.mp4 재생을 유지하는 헬퍼
+      function ensureLoopPlaying() {
+        loopVideo.muted = true;
+        if (loopVideo.paused) {
+          const p = loopVideo.play();
+          if (p && p.catch) {
+            p.catch(() => {
+              const retryLoop = () => {
+                loopVideo.muted = true;
+                loopVideo.play().catch(() => { });
+              };
+              window.addEventListener('touchstart', retryLoop, { once: true, passive: true });
+              window.addEventListener('click', retryLoop, { once: true });
+            });
+          }
+        }
+      }
+
+      // intro.mp4 종료 시 무음 loop.mp4로 부드럽게 전환하고 스크롤 잠금 해제
       function switchToLoopAndUnlock() {
         if (loopTransitionStarted) return;
         loopTransitionStarted = true;
 
-        loopVideo.muted = true;
-        const loopPromise = loopVideo.play();
-        if (loopPromise && loopPromise.catch) {
-          loopPromise.catch(() => { });
-        }
+        ensureLoopPlaying();
 
-        // intro.mp4 파일 오류 등으로 타이머가 시작되지 못했을 경우 즉시 bgm.mp3 시작
         if (!bgmScheduled && !bgmStarted) {
           startBgmLoop();
         }
@@ -1098,26 +1106,40 @@
         unlockScroll();
         requestUpdate();
 
-        // 크로스페이드 완료 후 introVideo 정지 및 숨김 처리
+        // 크로스페이드 완료 후 introVideo 정지 및 숨김 처리 (모바일 하드웨어 디코더 자원 해제)
         window.setTimeout(() => {
           introVideo.pause();
           introVideo.style.display = 'none';
         }, 420);
       }
 
-      // intro.mp4 재생 중 남은 시간을 매 프레임 감시하여 끝나기 직전에 자연스럽게 loop.mp4로 연결
-      function monitorIntroHandOff() {
+      // intro.mp4 실제 프레임 진행을 감시해 poster.jpg 레이어 정리 및 loop.mp4 사전 전환
+      function checkIntroProgress() {
+        if (introVideo.currentTime > 0.04 && !hero.classList.contains('is-intro-active')) {
+          hero.classList.add('is-intro-active');
+        }
+
         if (loopTransitionStarted) return;
+
+        // loopVideo의 프레임이 준비된 경우 종료 0.32초 전에 미리 교차 전환해 끊김 제거
+        const isLoopReady = loopVideo.readyState >= 2 || Boolean(loopVideo.error);
         if (
+          isLoopReady &&
           !introVideo.paused &&
           Number.isFinite(introVideo.duration) &&
           introVideo.duration > 0.6 &&
           introVideo.duration - introVideo.currentTime <= CROSSFADE_LEAD_SEC
         ) {
           switchToLoopAndUnlock();
-          return;
         }
-        window.requestAnimationFrame(monitorIntroHandOff);
+      }
+
+      function monitorIntroHandOff() {
+        if (loopTransitionStarted) return;
+        checkIntroProgress();
+        if (!loopTransitionStarted) {
+          window.requestAnimationFrame(monitorIntroHandOff);
+        }
       }
 
       function startIntroPlayback() {
@@ -1125,12 +1147,14 @@
         introStarted = true;
         hero.classList.add('is-playing-intro');
 
-        primeLoopVideo();
-        primeBgmAudio();
+        // 사용자 터치 제스처 안에서 loopVideo와 bgmAudio의 저전력 모드 재생 권한을 동시에 획득
+        loopVideo.muted = true;
+        const loopUnlockPromise = loopVideo.play();
+        if (loopUnlockPromise && loopUnlockPromise.catch) {
+          loopUnlockPromise.catch(() => { });
+        }
 
-        try {
-          introVideo.currentTime = 0;
-        } catch (err) { }
+        primeBgmAudio();
 
         introVideo.muted = isAudioMuted;
         const playPromise = introVideo.play();
@@ -1139,7 +1163,7 @@
             scheduleBgmStart();
             window.requestAnimationFrame(monitorIntroHandOff);
           }).catch(() => {
-            // 브라우저 정책상 유음 재생이 제한된 경우 무음으로 즉시 재생 보장
+            // 유음 재생이 제한된 인앱 브라우저의 경우 무음으로 즉시 재생 보장
             isAudioMuted = true;
             introVideo.muted = true;
             bgmAudio.muted = true;
@@ -1159,12 +1183,15 @@
 
       lockScroll();
       updateSoundButtonLabel();
-      showIntroFirstFrame();
 
-      // 첫 화면 클릭 또는 터치 시 intro.mp4 재생
+      // 첫 화면 클릭 또는 터치 시 intro.mp4 재생 (루프 전환 후 일시정지된 상태라면 재개)
       hero.addEventListener('click', function (e) {
         if (e.target.closest('#soundToggle')) return;
-        startIntroPlayback();
+        if (!introStarted) {
+          startIntroPlayback();
+        } else if (loopTransitionStarted) {
+          ensureLoopPlaying();
+        }
       });
 
       hero.addEventListener('keydown', function (e) {
@@ -1174,11 +1201,17 @@
         }
       });
 
-      // intro.mp4 실제 재생 시작 시점에도 타이머 보장
+      // intro.mp4 재생 시작 및 진행 이벤트
       introVideo.addEventListener('playing', scheduleBgmStart, { once: true });
-
-      // 만약 사전 전환 이전에 끝났을 경우를 대비한 안전장치
+      introVideo.addEventListener('timeupdate', checkIntroProgress);
       introVideo.addEventListener('ended', switchToLoopAndUnlock);
+
+      // 백그라운드 전환 후 복귀 시에도 loop.mp4가 멈춰있지 않도록 복구
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && loopTransitionStarted) {
+          ensureLoopPlaying();
+        }
+      });
 
       // intro.mp4 파일 로드 실패 시 페이지가 잠기지 않도록 루프 모드로 전환
       introVideo.addEventListener('error', function () {
