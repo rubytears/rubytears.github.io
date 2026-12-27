@@ -89,7 +89,7 @@
       position: relative;
       overflow: hidden;
       background: var(--paper);
-      color: #fff;
+      color: #111111;
       isolation: isolate;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -146,21 +146,22 @@
       opacity: 0
     }
 
-    /* 루프 전환 후 나타나는 '아래로 스크롤하세요' 안내 */
+    /* 루프 전환 후 나타나는 검정색 '아래로 스크롤 하세요' 및 스와이프 유도 애니메이션 */
     .scroll-cue {
       position: absolute;
       z-index: 4;
-      bottom: 30px;
+      bottom: calc(26px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      font-size: 9px;
-      letter-spacing: .22em;
-      color: #fff;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      color: #111111;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, .9), 0 0 2px rgba(255, 255, 255, .95);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
@@ -171,31 +172,72 @@
       opacity: 1
     }
 
-    .scroll-cue::after {
-      content: "";
-      width: 1px;
-      height: 40px;
-      background: rgba(255, 255, 255, .92);
-      box-shadow: 0 1px 6px rgba(0, 0, 0, .28);
-      transform-origin: top;
-      animation: cuePulse 1.7s infinite
+    .swipe-track {
+      position: relative;
+      width: 24px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start
     }
 
+    .swipe-line {
+      width: 1.5px;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba(17, 17, 17, .15), rgba(17, 17, 17, .88));
+      border-radius: 999px;
+      transform-origin: top;
+      animation: swipeLine 1.8s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    .swipe-chevron {
+      width: 16px;
+      height: 16px;
+      margin-top: -5px;
+      color: #111111;
+      filter: drop-shadow(0 1px 4px rgba(255, 255, 255, .95));
+      animation: swipeArrow 1.8s cubic-bezier(.4, 0, .2, 1) infinite
+    }
+
+    /* 스크롤을 내려도 우측 하단에 계속 표시되는 사운드 토글 버튼 */
     .sound {
-      position: absolute;
-      z-index: 5;
+      position: fixed;
+      z-index: 50;
       right: 18px;
-      bottom: 22px;
-      padding: 10px 13px;
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: 30px;
-      color: white;
-      background: rgba(0, 0, 0, .28);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      font-size: 9px;
-      letter-spacing: .14em;
-      cursor: pointer
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, .38);
+      border-radius: 999px;
+      color: #ffffff;
+      background: rgba(24, 26, 21, .68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s ease, transform .18s ease
+    }
+
+    .sound:hover {
+      background: rgba(24, 26, 21, .84)
+    }
+
+    .sound:active {
+      transform: scale(.96)
+    }
+
+    .sound-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0
     }
 
     /* INTRO */
@@ -698,17 +740,38 @@
       color: var(--muted)
     }
 
-    @keyframes cuePulse {
-
-      0%,
-      100% {
-        transform: scaleY(.65);
-        opacity: .4
+    @keyframes swipeLine {
+      0% {
+        transform: scaleY(.35);
+        opacity: .25
       }
 
       50% {
         transform: scaleY(1);
         opacity: 1
+      }
+
+      100% {
+        transform: scaleY(.35);
+        transform-origin: bottom;
+        opacity: .2
+      }
+    }
+
+    @keyframes swipeArrow {
+      0% {
+        transform: translateY(-4px);
+        opacity: .25
+      }
+
+      50% {
+        transform: translateY(5px);
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(10px);
+        opacity: 0
       }
     }
 
@@ -748,7 +811,8 @@
         transition: none
       }
 
-      .scroll-cue::after {
+      .swipe-line,
+      .swipe-chevron {
         animation: none
       }
     }
@@ -760,6 +824,21 @@
   <audio id="bgmAudio" loop preload="auto">
     <source src="bgm.mp3" type="audio/mpeg">
   </audio>
+
+  <!-- 스크롤을 내려도 우측 하단에 계속 표시되는 사운드 버튼 -->
+  <button class="sound" id="soundToggle" type="button" aria-label="소리끄기">
+    <svg class="sound-icon" id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M18.36 5.64a9 9 0 0 1 0 12.73" />
+    </svg>
+    <svg class="sound-icon" id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
+    </svg>
+    <span id="soundLabel">소리끄기</span>
+  </button>
 
   <section class="hero" id="top" role="button" tabindex="0" aria-label="화면을 터치하여 영상 재생">
     <!-- 1층: loop.mp4 (intro.mp4 종료 시 그대로 드러나 무음 무한 루프) -->
@@ -775,9 +854,16 @@
       <source src="intro.mp4" type="video/mp4">
     </video>
 
-    <!-- intro.mp4 재생 완료 후 나타나는 스크롤 유도 -->
-    <div class="scroll-cue">아래로 스크롤하세요</div>
-    <button class="sound" id="soundToggle" type="button">소리끄기 · TAP</button>
+    <!-- intro.mp4 재생 완료 후 나타나는 검정색 스크롤 및 아래 스와이프 유도 -->
+    <div class="scroll-cue" aria-hidden="true">
+      <span>아래로 스크롤 하세요</span>
+      <div class="swipe-track">
+        <span class="swipe-line"></span>
+        <svg class="swipe-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </div>
   </section>
 
   <section class="section center">
@@ -874,8 +960,8 @@
     <div class="gift-section reveal">
       <div class="gift-header">
         <svg class="gift-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2.5c1.6 0 2.8 1.5 2.4 3.1-.3 1.1-.9 2-1.5 2.6.8-.4 1.9-.7 3-.5 1.6.3 2.5 1.9 1.9 3.4-.5 1.2-1.5 1.9-2.4 2.3.9.2 1.9.7 2.5 1.7.9 1.4.3 3.2-1.2 3.9-1.2.5-2.4.3-3.3-.2.3.9.4 2-.2 3-.8 1.4-2.6 1.7-3.8.6-1-.8-1.3-2-1.2-3-.7.7-1.7 1.3-2.9 1.1-1.6-.2-2.6-1.8-2.1-3.3.4-1.1 1.3-1.9 2.2-2.3-.9-.1-2-.6-2.7-1.6-.9-1.3-.4-3.2 1.1-3.9 1.1-.5 2.3-.4 3.2.1-.4-.9-.6-2-.1-3 .6-1.4 2.1-2.2 3.1-2.2z"/>
-          <circle cx="12" cy="12.3" r="1.9" fill="#f7e3d4"/>
+          <path d="M12 2.5c1.6 0 2.8 1.5 2.4 3.1-.3 1.1-.9 2-1.5 2.6.8-.4 1.9-.7 3-.5 1.6.3 2.5 1.9 1.9 3.4-.5 1.2-1.5 1.9-2.4 2.3.9.2 1.9.7 2.5 1.7.9 1.4.3 3.2-1.2 3.9-1.2.5-2.4.3-3.3-.2.3.9.4 2-.2 3-.8 1.4-2.6 1.7-3.8.6-1-.8-1.3-2-1.2-3-.7.7-1.7 1.3-2.9 1.1-1.6-.2-2.6-1.8-2.1-3.3.4-1.1 1.3-1.9 2.2-2.3-.9-.1-2-.6-2.7-1.6-.9-1.3-.4-3.2 1.1-3.9 1.1-.5 2.3-.4 3.2.1-.4-.9-.6-2-.1-3 .6-1.4 2.1-2.2 3.1-2.2z" />
+          <circle cx="12" cy="12.3" r="1.9" fill="#f7e3d4" />
         </svg>
         <h3>마음 전하실 곳</h3>
       </div>
@@ -886,7 +972,7 @@
           <button class="gift-btn" type="button" aria-expanded="false" aria-controls="groomAccounts">
             <span>신랑측 계좌번호 확인하기</span>
             <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
           <div class="gift-panel" id="groomAccounts">
@@ -895,9 +981,16 @@
                 <div class="account-row">
                   <div class="account-info">
                     <span class="account-role">신랑</span>
-                    <span class="account-text">박종순 한국은행 123-456789-00</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
                   </div>
-                  <button class="copy-btn" type="button" data-copy="박종순 한국은행 123-456789-00">복사</button>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신랑 혼주</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
                 </div>
               </div>
             </div>
@@ -909,7 +1002,7 @@
           <button class="gift-btn" type="button" aria-expanded="false" aria-controls="brideAccounts">
             <span>신부측 계좌번호 확인하기</span>
             <svg class="gift-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
           <div class="gift-panel" id="brideAccounts">
@@ -918,6 +1011,13 @@
                 <div class="account-row">
                   <div class="account-info">
                     <span class="account-role">신부</span>
+                    <span class="account-text">홍길동 한국은행 123-456789-00</span>
+                  </div>
+                  <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
+                </div>
+                <div class="account-row">
+                  <div class="account-info">
+                    <span class="account-role">신부 혼주</span>
                     <span class="account-text">홍길동 한국은행 123-456789-00</span>
                   </div>
                   <button class="copy-btn" type="button" data-copy="홍길동 한국은행 123-456789-00">복사</button>
@@ -952,6 +1052,9 @@
       const loopVideo = document.getElementById('loopVideo');
       const bgmAudio = document.getElementById('bgmAudio');
       const soundToggle = document.getElementById('soundToggle');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundLabel = document.getElementById('soundLabel');
 
       // loop.mp4는 항상 무음 루프 영상으로 고정
       loopVideo.muted = true;
@@ -959,7 +1062,7 @@
       let isScrollLocked = true;
       let introStarted = false;
       let loopTransitionStarted = false;
-      let isAudioMuted = false; // 사용자 첫 터치 시 소리 켜진 상태로 시작
+      let isAudioMuted = false; // 토글 전 기본 상태: 소리 켜짐 ("소리끄기" 표시)
       let bgmPrimed = false;
       let bgmScheduled = false;
       let bgmStarted = false;
@@ -996,7 +1099,11 @@
       window.addEventListener('keydown', preventKeyScroll, { passive: false });
 
       function updateSoundButtonLabel() {
-        soundToggle.textContent = isAudioMuted ? '소리켜기 · TAP' : '소리끄기 · TAP';
+        const label = isAudioMuted ? '소리켜기' : '소리끄기';
+        soundLabel.textContent = label;
+        soundToggle.setAttribute('aria-label', label);
+        soundIconOn.style.display = isAudioMuted ? 'none' : 'block';
+        soundIconOff.style.display = isAudioMuted ? 'block' : 'none';
       }
 
       // poster.jpg 파일이 없을 경우에만 일반 모드에서 첫 프레임 추출을 보조 실행
@@ -1209,7 +1316,7 @@
         loopVideo.style.display = 'none';
       });
 
-      // 우측 하단 사운드 버튼 (intro.mp4 및 bgm.mp3 음소거 상태 연동, loop.mp4는 항상 무음)
+      // 우측 하단 고정 사운드 버튼 (intro.mp4 및 bgm.mp3 음소거 상태 연동, loop.mp4는 항상 무음)
       soundToggle.addEventListener('click', function (e) {
         e.stopPropagation();
         isAudioMuted = !isAudioMuted;
