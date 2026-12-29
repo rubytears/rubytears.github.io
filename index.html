@@ -9,7 +9,7 @@
   <!-- 브라우저 탭 아이콘 (Favicon) -->
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <!-- 카카오톡 및 SNS 링크 공유 썸네일-->
+  <!-- 카카오톡 및 SNS 링크 공유 썸네일 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="배종빈 & 김신우 — Wedding Invitation">
   <meta property="og:url" content="https://rubytears.github.io/">
@@ -296,10 +296,114 @@
       }
     }
 
-    /* PHOTO 01 SECTION */
-    .section {
-      padding: clamp(72px, 11vw, 140px) 7vw;
-      background: transparent
+    /* INVITATION INFO SECTION (인삿말 · 날짜 · 신랑/신부 및 양가 부모님) */
+    .invite-info {
+      padding: clamp(88px, 13vh, 144px) 6vw;
+      background: transparent;
+      display: flex;
+      justify-content: center
+    }
+
+    .invite-card {
+      width: min(100%, 540px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center
+    }
+
+    .invite-vine {
+      width: min(100%, 440px);
+      height: auto;
+      display: block;
+      color: var(--ink)
+    }
+
+    .invite-vine-top {
+      margin-bottom: clamp(32px, 5vh, 48px)
+    }
+
+    .invite-vine-bottom {
+      margin-top: clamp(36px, 5.5vh, 54px)
+    }
+
+    .invite-greeting {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 2.05;
+      letter-spacing: -.01em;
+      word-break: keep-all
+    }
+
+    .invite-greeting p {
+      margin: 0
+    }
+
+    .invite-date {
+      margin-top: clamp(40px, 6vh, 56px);
+      font-family: var(--serif);
+      font-size: clamp(19px, 4.6vw, 23px);
+      font-weight: 400;
+      letter-spacing: .16em;
+      color: var(--ink)
+    }
+
+    .invite-families {
+      width: min(100%, 420px);
+      margin-top: clamp(28px, 4.5vh, 40px);
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: stretch
+    }
+
+    .family-divider {
+      width: 1px;
+      background: rgba(37, 40, 32, .32)
+    }
+
+    .family-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 10px
+    }
+
+    .family-parents {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--ink);
+      white-space: nowrap
+    }
+
+    .family-relation {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted)
+    }
+
+    .family-name {
+      margin-top: 15px;
+      font-size: clamp(20px, 5.2vw, 24px);
+      font-weight: 400;
+      letter-spacing: .16em;
+      padding-left: .16em;
+      color: var(--ink);
+      white-space: nowrap
+    }
+
+    .family-role {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: .08em;
+      padding-left: .08em;
+      color: var(--muted)
     }
 
     .reveal {
@@ -313,34 +417,43 @@
       transform: translateY(0)
     }
 
-    .photo-frame {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #c5b8a5, #6c655b 52%, #292722);
-      border: 1px solid rgba(255, 255, 255, .75);
-      box-shadow: 0 16px 42px rgba(36, 44, 30, .11);
-      max-width: 1200px;
-      margin: 0 auto;
-      height: 72vh;
-      min-height: 420px
+    /* FULL-BLEED PHOTO SECTIONS (01.jpg & 05.jpg: 여백 없이 화면에 꽉 차게 표시) */
+    .full-photo-section {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      background: transparent
     }
 
-    .photo-frame img {
+    .full-photo-frame {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 520px;
+      overflow: hidden;
+      background: var(--paper)
+    }
+
+    .full-photo-frame img {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
-      transform: scale(1.04)
+      transform: scale(1.03)
     }
 
-    .photo-frame.is-visible img {
+    .full-photo-frame.is-visible img {
       transform: scale(1)
     }
 
-    /* SCROLL-CONTROLLED STORY (02.jpg ~ 04.jpg, 어두운 오버레이 제거 + 페이지네이션 인디케이터) */
+    /* SCROLL-CONTROLLED STORY (02.jpg ~ 04.jpg: 사방에 여백을 주어 살짝 작게 표현 + 페이지네이션) */
     .story-scroll {
       height: 300vh;
       position: relative;
-      background: var(--paper)
+      background: transparent
     }
 
     .story-pin {
@@ -349,6 +462,23 @@
       height: 100svh;
       min-height: 560px;
       overflow: hidden;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(44px, 7vh, 80px) clamp(28px, 8vw, 96px) clamp(68px, 10vh, 96px)
+    }
+
+    .story-stage {
+      position: relative;
+      width: min(100%, 760px);
+      height: 100%;
+      max-height: 74svh;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, .78);
+      box-shadow: 0 18px 46px rgba(36, 44, 30, .12);
       background: var(--paper)
     }
 
@@ -357,7 +487,7 @@
       inset: 0;
       opacity: 0;
       will-change: opacity;
-      background: var(--paper)
+      background: transparent
     }
 
     .story-layer:first-child {
@@ -370,21 +500,19 @@
 
     /* 3개 사진 페이지네이션 인디케이터 */
     .story-pagination {
-      position: absolute;
+      position: relative;
       z-index: 4;
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
+      margin-top: 20px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(18, 20, 16, .34);
+      background: rgba(255, 255, 255, .68);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, .24);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .14)
+      border: 1px solid rgba(37, 40, 32, .12);
+      box-shadow: 0 4px 16px rgba(36, 44, 30, .08)
     }
 
     .story-dot {
@@ -407,13 +535,13 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .48);
+      background: rgba(37, 40, 32, .28);
       transition: width .3s cubic-bezier(.2, .7, .2, 1), background-color .3s ease
     }
 
     .story-dot.is-active::after {
       width: 22px;
-      background: #ffffff
+      background: var(--ink)
     }
 
     .story-progress {
@@ -423,20 +551,19 @@
       left: 0;
       height: 2px;
       width: 100%;
-      background: rgba(255, 255, 255, .24)
+      background: rgba(255, 255, 255, .28)
     }
 
     .story-progress span {
       display: block;
       height: 100%;
       width: calc(var(--progress)*100%);
-      background: rgba(255, 255, 255, .92)
+      background: rgba(255, 255, 255, .94)
     }
 
-    /* CLOSING & GIFT ACCOUNT SECTION */
+    /* GIFT ACCOUNT & BACK TO TOP SECTION */
     .closing {
-      min-height: 100svh;
-      padding: clamp(80px, 11vw, 130px) 7vw 96px;
+      padding: clamp(96px, 13vh, 148px) 7vw 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -445,22 +572,10 @@
       background: transparent
     }
 
-    .closing-photo {
-      width: min(88vw, 850px);
-      height: 55vh;
-      min-height: 300px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #b7a994, #635b50 55%, #292722);
-      border: 1px solid rgba(255, 255, 255, .75);
-      box-shadow: 0 16px 42px rgba(36, 44, 30, .11)
-    }
-
-    /* 마음 전하실 곳 (05.jpg와의 간격을 충분히 확보) */
+    /* 마음 전하실 곳 */
     .gift-section {
       width: min(100%, 440px);
-      margin: clamp(112px, 14vh, 152px) auto 0;
+      margin: 0 auto;
       text-align: left
     }
 
@@ -627,30 +742,11 @@
       border-color: var(--ink)
     }
 
-    /* 감사 인사 및 응원 부탁 메시지 */
-    .closing-message {
-      max-width: 420px;
-      margin: 68px auto 0;
-      padding-top: 32px;
-      border-top: 1px solid rgba(37, 40, 32, .14);
-      text-align: center
-    }
-
-    .closing-message p {
-      margin: 0;
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 300;
-      line-height: 2.08;
-      letter-spacing: -.01em;
-      word-break: keep-all
-    }
-
     .back-top {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 44px;
+      margin-top: 64px;
       padding: 10px 20px;
       border: 1px solid rgba(37, 40, 32, .18);
       border-radius: 999px;
@@ -703,12 +799,6 @@
       100% {
         transform: translateY(10px);
         opacity: 0
-      }
-    }
-
-    @media(min-width:900px) {
-      .photo-frame {
-        height: 78vh
       }
     }
 
@@ -778,24 +868,88 @@
     </div>
   </section>
 
-  <!-- 첫 번째 사진 (01.jpg) -->
-  <section class="section">
-    <div class="photo-frame reveal">
+  <!-- 인삿말 · 결혼 날짜 · 신랑/신부 및 부모님 소개 섹션 -->
+  <section class="invite-info">
+    <div class="invite-card reveal">
+      <!-- 상단 잎사귀 나뭇가지 장식 -->
+      <svg class="invite-vine invite-vine-top" viewBox="0 0 500 72" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M48 38 C36 24, 20 18, 12 20 C16 32, 30 40, 48 38 Z" />
+        <path d="M48 38 C34 44, 24 54, 24 64 C36 60, 46 50, 48 38 Z" />
+        <path d="M48 38 C112 14, 178 48, 252 34 C326 20, 392 44, 452 30" />
+        <path d="M452 30 C456 16, 468 8, 480 8 C478 20, 466 28, 452 30 Z" />
+        <path d="M452 30 C468 32, 482 40, 488 50 C474 50, 460 42, 452 30 Z" />
+      </svg>
+
+      <!-- 인삿말 -->
+      <div class="invite-greeting">
+        <p>
+          완벽해서가 아니라<br>
+          서로에게 가장 편안한 사람이기에<br>
+          평생을 함께하기로 했습니다.
+        </p>
+        <p>
+          서로의 부족함은 채워주고<br>
+          기쁨은 나누며 살아가겠습니다.
+        </p>
+        <p>
+          저희의 새로운 출발을 축복해 주세요.
+        </p>
+      </div>
+
+      <!-- 결혼 날짜 -->
+      <div class="invite-date">2026. 09. 23</div>
+
+      <!-- 신랑 · 신부 및 부모님 표기 -->
+      <div class="invite-families">
+        <div class="family-col">
+          <div class="family-parents">배재연 · 박종순</div>
+          <div class="family-relation">아들</div>
+          <div class="family-name">배종빈</div>
+          <div class="family-role">신랑</div>
+        </div>
+
+        <div class="family-divider" aria-hidden="true"></div>
+
+        <div class="family-col">
+          <div class="family-parents">김경태 · 고선애</div>
+          <div class="family-relation">딸</div>
+          <div class="family-name">김신우</div>
+          <div class="family-role">신부</div>
+        </div>
+      </div>
+
+      <!-- 하단 잎사귀 나뭇가지 장식 -->
+      <svg class="invite-vine invite-vine-bottom" viewBox="0 0 500 76" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M48 28 C36 16, 22 10, 12 12 C16 24, 30 30, 48 28 Z" />
+        <path d="M48 28 C34 34, 24 46, 24 56 C36 52, 46 40, 48 28 Z" />
+        <path d="M48 28 C118 66, 188 18, 262 38 C334 56, 398 46, 452 26" />
+        <path d="M452 26 C456 12, 468 4, 480 4 C478 16, 466 24, 452 26 Z" />
+        <path d="M452 26 C468 28, 482 36, 488 46 C474 46, 460 38, 452 26 Z" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- 첫 번째 사진 (01.jpg: 화면에 꽉 차게 표시) -->
+  <section class="full-photo-section">
+    <div class="full-photo-frame reveal">
       <img loading="lazy" src="01.jpg" alt="웨딩 사진 01" onerror="this.style.display='none'">
     </div>
   </section>
 
-  <!-- 스크롤 전환 사진 3장 (02.jpg ~ 04.jpg) + 페이지네이션 인디케이터 -->
+  <!-- 스크롤 전환 사진 3장 (02.jpg ~ 04.jpg: 여백을 두고 표시 + 페이지네이션 인디케이터) -->
   <section class="story-scroll" id="story">
     <div class="story-pin">
-      <div class="story-layer">
-        <img loading="lazy" src="02.jpg" alt="웨딩 사진 02" onerror="this.style.display='none'">
-      </div>
-      <div class="story-layer">
-        <img loading="lazy" src="03.jpg" alt="웨딩 사진 03" onerror="this.style.display='none'">
-      </div>
-      <div class="story-layer">
-        <img loading="lazy" src="04.jpg" alt="웨딩 사진 04" onerror="this.style.display='none'">
+      <div class="story-stage">
+        <div class="story-layer">
+          <img loading="lazy" src="02.jpg" alt="웨딩 사진 02" onerror="this.style.display='none'">
+        </div>
+        <div class="story-layer">
+          <img loading="lazy" src="03.jpg" alt="웨딩 사진 03" onerror="this.style.display='none'">
+        </div>
+        <div class="story-layer">
+          <img loading="lazy" src="04.jpg" alt="웨딩 사진 04" onerror="this.style.display='none'">
+        </div>
+        <div class="story-progress"><span></span></div>
       </div>
 
       <div class="story-pagination" role="tablist" aria-label="웨딩 사진 선택">
@@ -803,18 +957,18 @@
         <button class="story-dot" type="button" data-index="1" aria-label="두 번째 사진으로 이동" aria-selected="false"></button>
         <button class="story-dot" type="button" data-index="2" aria-label="세 번째 사진으로 이동" aria-selected="false"></button>
       </div>
-
-      <div class="story-progress"><span></span></div>
     </div>
   </section>
 
-  <!-- 마무리 사진 (05.jpg) & 마음 전하실 곳 & 감사 메시지 -->
-  <section class="closing">
-    <div class="closing-photo reveal">
+  <!-- 다섯 번째 사진 (05.jpg: 화면에 꽉 차게 표시) -->
+  <section class="full-photo-section">
+    <div class="full-photo-frame reveal">
       <img loading="lazy" src="05.jpg" alt="웨딩 사진 05" onerror="this.style.display='none'">
     </div>
+  </section>
 
-    <!-- 마음 전하실 곳 -->
+  <!-- 마음 전하실 곳 & 맨 위로 가기 -->
+  <section class="closing">
     <div class="gift-section reveal">
       <div class="gift-header">
         <svg class="gift-flower" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -885,17 +1039,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- 감사 인사 및 응원 부탁 메시지 -->
-    <div class="closing-message reveal">
-      <p>
-        저희 두 사람의 소중한 시작을 함께 바라봐 주시고<br>
-        따뜻한 마음으로 축복해 주셔서 진심으로 감사드립니다.<br>
-        전해주신 귀한 마음 오래도록 깊이 간직하며<br>
-        서로를 아끼고 사랑하는 부부로 예쁘게 살아가겠습니다.<br>
-        앞으로 펼쳐질 저희의 날들도 따뜻한 시선으로 응원해 주세요.
-      </p>
     </div>
 
     <a class="back-top" href="#top">맨 위로 가기 ↑</a>
