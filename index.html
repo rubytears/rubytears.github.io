@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eef1e7">
+  <meta name="theme-color" content="#f7f3eb">
   <title>배종빈 & 김신우 — Wedding Invitation</title>
   <!-- 브라우저 탭 아이콘 (Favicon) -->
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -25,18 +25,24 @@
   <meta name="twitter:description" content="소중한 분들을 초대합니다.">
   <meta name="twitter:image" content="https://rubytears.github.io/thumbnail.jpg">
   <link rel="image_src" href="https://rubytears.github.io/thumbnail.jpg">
+  <!-- Google Fonts: Gowun Dodum & Gowun Batang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
   <!-- 저전력 모드에서도 첫 화면이 즉시 표시되도록 poster.jpg 최우선 프리로드 -->
   <link rel="preload" as="image" href="poster.jpg">
   <style>
     :root {
-      --paper: #eef1e7;
-      --ink: #252820;
-      --muted: #686e60;
-      --serif: Georgia, 'Times New Roman', serif;
+      --paper: #f7f3eb;
+      --ink: #393939;
+      --muted: #766f66;
+      --serif: 'Gowun Batang', Georgia, 'Times New Roman', serif;
       --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, Helvetica, sans-serif;
+      --dodum: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --batang: 'Gowun Batang', Georgia, serif;
       --progress: 0;
-      /* 경계선 없이 4방향으로 완전히 이어지는 600x600 심리스 회화풍 잔디 배경 */
-      --meadow-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cfilter id='soft' filterUnits='userSpaceOnUse' x='-180' y='-180' width='960' height='960'%3E%3CfeGaussianBlur stdDeviation='26'/%3E%3C/filter%3E%3Cg id='daisy'%3E%3Cellipse cx='0' cy='1.5' rx='9.5' ry='8.5' fill='%23b3c1a2' opacity='0.24'/%3E%3Cg fill='%23fbfaf5' opacity='0.8'%3E%3Cellipse cx='0' cy='-6.2' rx='2.1' ry='4.6'/%3E%3Cellipse cx='0' cy='6.2' rx='2.1' ry='4.6'/%3E%3Cellipse cx='-6.2' cy='0' rx='4.6' ry='2.1'/%3E%3Cellipse cx='6.2' cy='0' rx='4.6' ry='2.1'/%3E%3Cellipse cx='-4.4' cy='-4.4' rx='2.0' ry='4.4' transform='rotate(-45 -4.4 -4.4)'/%3E%3Cellipse cx='4.4' cy='4.4' rx='2.0' ry='4.4' transform='rotate(-45 4.4 4.4)'/%3E%3Cellipse cx='4.4' cy='-4.4' rx='2.0' ry='4.4' transform='rotate(45 4.4 -4.4)'/%3E%3Cellipse cx='-4.4' cy='4.4' rx='2.0' ry='4.4' transform='rotate(45 -4.4 4.4)'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='2.3' fill='%23d8c68c' opacity='0.75'/%3E%3C/g%3E%3C/defs%3E%3Crect width='600' height='600' fill='%23eef1e7'/%3E%3Cg filter='url(%23soft)'%3E%3Cellipse cx='140' cy='120' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='740' cy='120' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='140' cy='720' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='740' cy='720' rx='155' ry='120' fill='%23dde5d0' opacity='0.52'/%3E%3Cellipse cx='455' cy='205' rx='165' ry='130' fill='%23e3ead6' opacity='0.58'/%3E%3Cellipse cx='-145' cy='205' rx='165' ry='130' fill='%23e3ead6' opacity='0.58'/%3E%3Cellipse cx='265' cy='435' rx='180' ry='135' fill='%23d9e2cc' opacity='0.48'/%3E%3Cellipse cx='265' cy='-165' rx='180' ry='135' fill='%23d9e2cc' opacity='0.48'/%3E%3Cellipse cx='520' cy='510' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='-80' cy='510' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='520' cy='-90' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='-80' cy='-90' rx='150' ry='125' fill='%23e7ecdc' opacity='0.62'/%3E%3Cellipse cx='85' cy='365' rx='140' ry='115' fill='%23dfe6d3' opacity='0.52'/%3E%3Cellipse cx='685' cy='365' rx='140' ry='115' fill='%23dfe6d3' opacity='0.52'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M58 84c2-11 6-19 10-25M66 86c3-10 8-17 13-22M74 85c1-8 4-15 7-20' stroke='%23c1ceb0' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M214 62c2-10 6-18 11-23M223 64c3-9 7-15 11-19M206 65c0-8 2-14 5-19' stroke='%23b6c4a4' stroke-width='2.1' opacity='0.35'/%3E%3Cpath d='M388 96c2-12 6-20 11-26M397 98c3-10 8-17 13-22M380 97c1-9 3-15 6-21' stroke='%23c7d3b7' stroke-width='2.3' opacity='0.4'/%3E%3Cpath d='M526 72c2-10 6-17 10-22M534 74c3-9 7-15 12-20' stroke='%23bac7a8' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M118 228c2-12 7-21 12-27M127 230c3-10 8-17 13-22M110 229c1-9 3-16 6-21' stroke='%23b9c7a7' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M292 198c2-11 6-19 10-25M301 200c3-9 7-16 12-21M284 199c0-8 3-15 6-20' stroke='%23cbd6bc' stroke-width='2.3' opacity='0.42'/%3E%3Cpath d='M468 256c2-11 6-19 11-25M477 258c3-10 8-16 12-21M460 257c1-8 3-14 6-19' stroke='%23b5c3a3' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M68 378c2-11 6-19 11-25M77 380c3-10 8-16 12-21M60 379c0-8 3-15 6-20' stroke='%23c5d1b5' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M236 346c2-12 7-20 11-26M245 348c3-10 8-17 13-22M228 347c1-9 3-15 6-21' stroke='%23b7c5a5' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M412 394c2-11 6-19 10-25M421 396c3-9 7-16 12-21M404 395c0-8 3-15 6-20' stroke='%23c9d5ba' stroke-width='2.3' opacity='0.4'/%3E%3Cpath d='M538 348c2-10 6-18 10-23M546 350c3-9 7-15 11-19' stroke='%23bcc9aa' stroke-width='2.1' opacity='0.36'/%3E%3Cpath d='M146 518c2-11 6-19 11-25M155 520c3-10 8-16 12-21M138 519c1-8 3-15 6-20' stroke='%23b8c6a6' stroke-width='2.2' opacity='0.37'/%3E%3Cpath d='M328 542c2-11 6-19 10-25M337 544c3-9 7-16 12-21M320 543c0-8 3-15 6-20' stroke='%23c6d2b6' stroke-width='2.2' opacity='0.38'/%3E%3Cpath d='M492 516c2-11 6-19 11-25M501 518c3-10 8-16 12-21M484 517c1-8 3-14 6-19' stroke='%23b6c4a4' stroke-width='2.1' opacity='0.36'/%3E%3C/g%3E%3Cuse href='%23daisy' transform='translate(152 138) scale(0.92) rotate(12)'/%3E%3Cuse href='%23daisy' transform='translate(468 172) scale(0.8) rotate(-18)'/%3E%3Cuse href='%23daisy' transform='translate(316 352) scale(0.96) rotate(24)'/%3E%3Cuse href='%23daisy' transform='translate(114 476) scale(0.82) rotate(-8)'/%3E%3Cuse href='%23daisy' transform='translate(498 458) scale(0.86) rotate(16)'/%3E%3C/svg%3E")
+      /* 첨부된 웨딩 사진의 샴페인 골드·크림 아이보리·따뜻한 햇살 색감에 맞춘 심리스 린넨 배경 */
+      --warm-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cfilter id='soft' filterUnits='userSpaceOnUse' x='-180' y='-180' width='960' height='960'%3E%3CfeGaussianBlur stdDeviation='34'/%3E%3C/filter%3E%3Cfilter id='paperGrain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.76  0 0 0 0 0.70  0 0 0 0 0.61  0 0 0 0.042 0'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='600' height='600' fill='%23f7f3eb'/%3E%3Cg filter='url(%23soft)'%3E%3Cellipse cx='145' cy='125' rx='175' ry='135' fill='%23efe5d4' opacity='0.62'/%3E%3Cellipse cx='745' cy='125' rx='175' ry='135' fill='%23efe5d4' opacity='0.62'/%3E%3Cellipse cx='145' cy='725' rx='175' ry='135' fill='%23efe5d4' opacity='0.62'/%3E%3Cellipse cx='745' cy='725' rx='175' ry='135' fill='%23efe5d4' opacity='0.62'/%3E%3Cellipse cx='455' cy='210' rx='180' ry='140' fill='%23f3ecdf' opacity='0.68'/%3E%3Cellipse cx='-145' cy='210' rx='180' ry='140' fill='%23f3ecdf' opacity='0.68'/%3E%3Cellipse cx='270' cy='435' rx='190' ry='145' fill='%23eadec9' opacity='0.52'/%3E%3Cellipse cx='270' cy='-165' rx='190' ry='145' fill='%23eadec9' opacity='0.52'/%3E%3Cellipse cx='515' cy='505' rx='165' ry='135' fill='%23fbf8f2' opacity='0.72'/%3E%3Cellipse cx='-85' cy='505' rx='165' ry='135' fill='%23fbf8f2' opacity='0.72'/%3E%3Cellipse cx='515' cy='-95' rx='165' ry='135' fill='%23fbf8f2' opacity='0.72'/%3E%3Cellipse cx='-85' cy='-95' rx='165' ry='135' fill='%23fbf8f2' opacity='0.72'/%3E%3C/g%3E%3Crect width='600' height='600' filter='url(%23paperGrain)'/%3E%3C/svg%3E")
     }
 
     * {
@@ -73,12 +79,12 @@
       font-weight: 300;
       overflow-x: hidden;
       background-color: transparent;
-      background-image: var(--meadow-bg);
+      background-image: var(--warm-bg);
       background-size: 600px 600px;
       background-repeat: repeat
     }
 
-    /* 화면 전체에 고정된 자연스러운 수채화 명암 레이어로 타일 반복감을 완전히 중화 */
+    /* 화면 전체에 고정된 자연스러운 골든아워 명암 레이어로 타일 반복감을 중화 */
     body::before {
       content: "";
       position: fixed;
@@ -86,9 +92,9 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 85% 65% at 18% 22%, rgba(249, 250, 243, .42), transparent 70%),
-        radial-gradient(ellipse 90% 75% at 82% 55%, rgba(212, 223, 197, .34), transparent 72%),
-        radial-gradient(ellipse 80% 70% at 35% 88%, rgba(244, 247, 236, .38), transparent 68%)
+        radial-gradient(ellipse 88% 68% at 16% 18%, rgba(255, 252, 246, .52), transparent 70%),
+        radial-gradient(ellipse 92% 76% at 84% 52%, rgba(226, 211, 186, .34), transparent 72%),
+        radial-gradient(ellipse 82% 72% at 36% 88%, rgba(248, 241, 229, .45), transparent 68%)
     }
 
     /* intro.mp4 재생 완료 전까지 스크롤 완전 차단 */
@@ -201,11 +207,11 @@
       justify-content: center;
       padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(18, 20, 16, .58);
+      background: rgba(24, 22, 19, .56);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, .24);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
       color: #ffffff;
       font-size: 11px;
       font-weight: 400;
@@ -228,7 +234,7 @@
       height: 22px;
       background: linear-gradient(to bottom, rgba(255, 255, 255, .25), rgba(255, 255, 255, .95));
       border-radius: 999px;
-      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .55));
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .5));
       transform-origin: top;
       animation: swipeLine 1.8s cubic-bezier(.4, 0, .2, 1) infinite
     }
@@ -238,7 +244,7 @@
       height: 16px;
       margin-top: -5px;
       color: #ffffff;
-      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .65));
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6));
       animation: swipeArrow 1.8s cubic-bezier(.4, 0, .2, 1) infinite
     }
 
@@ -255,10 +261,10 @@
       border: 1px solid rgba(255, 255, 255, .32);
       border-radius: 999px;
       color: #ffffff;
-      background: rgba(18, 20, 16, .64);
+      background: rgba(24, 22, 19, .62);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
       font-family: var(--sans);
       font-size: 11px;
       font-weight: 400;
@@ -269,7 +275,7 @@
     }
 
     .sound:hover {
-      background: rgba(18, 20, 16, .82)
+      background: rgba(24, 22, 19, .8)
     }
 
     .sound:active {
@@ -298,7 +304,7 @@
 
     /* INVITATION INFO SECTION (인삿말 · 날짜 · 신랑/신부 및 양가 부모님) */
     .invite-info {
-      padding: clamp(88px, 13vh, 144px) 6vw;
+      padding: clamp(92px, 14vh, 148px) 6vw;
       background: transparent;
       display: flex;
       justify-content: center
@@ -316,25 +322,26 @@
       width: min(100%, 440px);
       height: auto;
       display: block;
-      color: var(--ink)
+      color: #393939
     }
 
     .invite-vine-top {
-      margin-bottom: clamp(32px, 5vh, 48px)
+      margin-bottom: clamp(34px, 5.2vh, 50px)
     }
 
     .invite-vine-bottom {
-      margin-top: clamp(36px, 5.5vh, 54px)
+      margin-top: clamp(38px, 5.8vh, 56px)
     }
 
     .invite-greeting {
       display: flex;
       flex-direction: column;
       gap: 20px;
-      color: var(--ink);
-      font-size: 14.5px;
-      font-weight: 300;
-      line-height: 2.05;
+      color: #393939;
+      font-family: var(--dodum);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 2.1;
       letter-spacing: -.01em;
       word-break: keep-all
     }
@@ -344,12 +351,12 @@
     }
 
     .invite-date {
-      margin-top: clamp(40px, 6vh, 56px);
+      margin-top: clamp(42px, 6.2vh, 58px);
       font-family: var(--serif);
       font-size: clamp(19px, 4.6vw, 23px);
       font-weight: 400;
       letter-spacing: .16em;
-      color: var(--ink)
+      color: #393939
     }
 
     .invite-families {
@@ -362,7 +369,7 @@
 
     .family-divider {
       width: 1px;
-      background: rgba(37, 40, 32, .32)
+      background: rgba(57, 57, 57, .3)
     }
 
     .family-col {
@@ -376,7 +383,7 @@
       font-size: clamp(13.5px, 3.6vw, 15px);
       font-weight: 400;
       letter-spacing: .04em;
-      color: var(--ink);
+      color: #393939;
       white-space: nowrap
     }
 
@@ -389,11 +396,12 @@
 
     .family-name {
       margin-top: 15px;
+      font-family: var(--batang);
       font-size: clamp(20px, 5.2vw, 24px);
       font-weight: 400;
       letter-spacing: .16em;
       padding-left: .16em;
-      color: var(--ink);
+      color: #393939;
       white-space: nowrap
     }
 
@@ -449,36 +457,30 @@
       transform: scale(1)
     }
 
-    /* SCROLL-CONTROLLED STORY (02.jpg ~ 04.jpg: 사방에 여백을 주어 살짝 작게 표현 + 페이지네이션) */
+    /* SCROLL-CONTROLLED STORY (02.jpg ~ 04.jpg: 여백 없이 화면에 꽉 차게 표시 + 페이지네이션 인디케이터) */
     .story-scroll {
       height: 300vh;
       position: relative;
-      background: transparent
+      background: var(--paper)
     }
 
     .story-pin {
       position: sticky;
       top: 0;
-      height: 100svh;
-      min-height: 560px;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 520px;
       overflow: hidden;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(44px, 7vh, 80px) clamp(28px, 8vw, 96px) clamp(68px, 10vh, 96px)
+      background: var(--paper)
     }
 
     .story-stage {
-      position: relative;
-      width: min(100%, 760px);
+      position: absolute;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      max-height: 74svh;
       overflow: hidden;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, .78);
-      box-shadow: 0 18px 46px rgba(36, 44, 30, .12);
       background: var(--paper)
     }
 
@@ -487,7 +489,7 @@
       inset: 0;
       opacity: 0;
       will-change: opacity;
-      background: transparent
+      background: var(--paper)
     }
 
     .story-layer:first-child {
@@ -495,24 +497,29 @@
     }
 
     .story-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       opacity: 1
     }
 
     /* 3개 사진 페이지네이션 인디케이터 */
     .story-pagination {
-      position: relative;
+      position: absolute;
       z-index: 4;
-      margin-top: 20px;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .68);
+      background: rgba(24, 22, 19, .36);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(37, 40, 32, .12);
-      box-shadow: 0 4px 16px rgba(36, 44, 30, .08)
+      border: 1px solid rgba(255, 255, 255, .26);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .14)
     }
 
     .story-dot {
@@ -535,13 +542,13 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(37, 40, 32, .28);
+      background: rgba(255, 255, 255, .5);
       transition: width .3s cubic-bezier(.2, .7, .2, 1), background-color .3s ease
     }
 
     .story-dot.is-active::after {
       width: 22px;
-      background: var(--ink)
+      background: #ffffff
     }
 
     .story-progress {
@@ -551,14 +558,14 @@
       left: 0;
       height: 2px;
       width: 100%;
-      background: rgba(255, 255, 255, .28)
+      background: rgba(255, 255, 255, .24)
     }
 
     .story-progress span {
       display: block;
       height: 100%;
       width: calc(var(--progress)*100%);
-      background: rgba(255, 255, 255, .94)
+      background: rgba(255, 255, 255, .92)
     }
 
     /* GIFT ACCOUNT & BACK TO TOP SECTION */
@@ -584,14 +591,14 @@
       align-items: center;
       gap: 9px;
       padding-bottom: 13px;
-      border-bottom: 1px solid rgba(37, 40, 32, .22)
+      border-bottom: 1px solid rgba(57, 57, 57, .22)
     }
 
     .gift-flower {
       width: 19px;
       height: 19px;
       flex-shrink: 0;
-      color: #df7d7d
+      color: #d6857c
     }
 
     .gift-header h3 {
@@ -621,12 +628,12 @@
     .gift-btn {
       width: min(100%, 270px);
       padding: 15px 24px;
-      border: 1px solid rgba(37, 40, 32, .12);
+      border: 1px solid rgba(57, 57, 57, .14);
       border-radius: 999px;
-      background: rgba(255, 255, 255, .78);
+      background: rgba(255, 253, 249, .82);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      color: #2f3428;
+      color: var(--ink);
       font-family: var(--sans);
       font-size: 14px;
       font-weight: 400;
@@ -636,12 +643,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(36, 44, 30, .05);
+      box-shadow: 0 4px 14px rgba(58, 48, 36, .06);
       transition: background .25s ease, transform .2s ease
     }
 
     .gift-btn:hover {
-      background: rgba(255, 255, 255, .94)
+      background: rgba(255, 254, 251, .96)
     }
 
     .gift-btn:active {
@@ -679,10 +686,10 @@
     }
 
     .account-card {
-      background: rgba(255, 255, 255, .86);
+      background: rgba(255, 253, 249, .88);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(37, 40, 32, .12);
+      border: 1px solid rgba(57, 57, 57, .14);
       border-radius: 14px;
       padding: 6px 18px
     }
@@ -693,7 +700,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 0;
-      border-bottom: 1px solid rgba(37, 40, 32, .08)
+      border-bottom: 1px solid rgba(57, 57, 57, .09)
     }
 
     .account-row:last-child {
@@ -721,9 +728,9 @@
     .copy-btn {
       flex-shrink: 0;
       padding: 6px 12px;
-      border: 1px solid rgba(37, 40, 32, .22);
+      border: 1px solid rgba(57, 57, 57, .24);
       border-radius: 999px;
-      background: #f6f8f2;
+      background: #faf7f0;
       color: var(--ink);
       font-family: var(--sans);
       font-size: 11px;
@@ -733,12 +740,12 @@
 
     .copy-btn:hover {
       background: var(--ink);
-      color: #f6f8f2
+      color: #faf7f0
     }
 
     .copy-btn.is-copied {
       background: var(--ink);
-      color: #f6f8f2;
+      color: #faf7f0;
       border-color: var(--ink)
     }
 
@@ -748,9 +755,9 @@
       justify-content: center;
       margin-top: 64px;
       padding: 10px 20px;
-      border: 1px solid rgba(37, 40, 32, .18);
+      border: 1px solid rgba(57, 57, 57, .2);
       border-radius: 999px;
-      background: rgba(255, 255, 255, .64);
+      background: rgba(255, 253, 249, .72);
       text-decoration: none;
       color: var(--ink);
       font-size: 12px;
@@ -760,7 +767,7 @@
     }
 
     .back-top:hover {
-      background: rgba(255, 255, 255, .92)
+      background: rgba(255, 254, 251, .95)
     }
 
     .back-top:active {
@@ -871,7 +878,7 @@
   <!-- 인삿말 · 결혼 날짜 · 신랑/신부 및 부모님 소개 섹션 -->
   <section class="invite-info">
     <div class="invite-card reveal">
-      <!-- 상단 잎사귀 나뭇가지 장식 -->
+      <!-- 상단 잎사귀 나뭇가지 장식 (#393939) -->
       <svg class="invite-vine invite-vine-top" viewBox="0 0 500 72" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M48 38 C36 24, 20 18, 12 20 C16 32, 30 40, 48 38 Z" />
         <path d="M48 38 C34 44, 24 54, 24 64 C36 60, 46 50, 48 38 Z" />
@@ -880,7 +887,7 @@
         <path d="M452 30 C468 32, 482 40, 488 50 C474 50, 460 42, 452 30 Z" />
       </svg>
 
-      <!-- 인삿말 -->
+      <!-- 인삿말 (Gowun Dodum) -->
       <div class="invite-greeting">
         <p>
           완벽해서가 아니라<br>
@@ -896,10 +903,10 @@
         </p>
       </div>
 
-      <!-- 결혼 날짜 -->
+      <!-- 결혼 날짜 (#393939) -->
       <div class="invite-date">2026. 09. 23</div>
 
-      <!-- 신랑 · 신부 및 부모님 표기 -->
+      <!-- 신랑 · 신부(Gowun Batang) 및 부모님 표기 -->
       <div class="invite-families">
         <div class="family-col">
           <div class="family-parents">배재연 · 박종순</div>
@@ -918,7 +925,7 @@
         </div>
       </div>
 
-      <!-- 하단 잎사귀 나뭇가지 장식 -->
+      <!-- 하단 잎사귀 나뭇가지 장식 (#393939) -->
       <svg class="invite-vine invite-vine-bottom" viewBox="0 0 500 76" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M48 28 C36 16, 22 10, 12 12 C16 24, 30 30, 48 28 Z" />
         <path d="M48 28 C34 34, 24 46, 24 56 C36 52, 46 40, 48 28 Z" />
@@ -936,7 +943,7 @@
     </div>
   </section>
 
-  <!-- 스크롤 전환 사진 3장 (02.jpg ~ 04.jpg: 여백을 두고 표시 + 페이지네이션 인디케이터) -->
+  <!-- 스크롤 전환 사진 3장 (02.jpg ~ 04.jpg: 여백 없이 화면에 꽉 차게 표시 + 페이지네이션 인디케이터) -->
   <section class="story-scroll" id="story">
     <div class="story-pin">
       <div class="story-stage">
@@ -1436,7 +1443,7 @@
         const storyProgress = clamp(-storyRect.top / storyRange, 0, 1);
         const sceneFloat = storyProgress * (layers.length - 1);
 
-        // 상위 레이어가 순차적으로 덮이도록 전환해 중간 어두워짐 현상 방지
+        // 상위 레이어가 순차적으로 덮이도록 전환해 중간 비침 현상 방지
         layers.forEach((layer, i) => {
           const opacity = i === 0 ? 1 : clamp(sceneFloat - (i - 1), 0, 1);
           layer.style.opacity = opacity.toFixed(3);
